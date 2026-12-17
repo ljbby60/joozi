@@ -280,23 +280,49 @@
     const canWrap = new THREE.Mesh(new THREE.CylinderGeometry(0.744, 0.744, 2.90, 96, 1, true), new THREE.MeshStandardMaterial({ map: canTex, roughness: 0.24, metalness: 0.28, envMapIntensity: 1.2 }));
     canWrap.position.y = -0.07; canWrap.rotation.y = Math.PI * 0.98; canGroup.add(canWrap);
 
-    // Sculpted Teardrop Droplets
-    const dropGeo = new THREE.SphereGeometry(1, 10, 10);
+    // Selective Crystal-Clear Translucent Water Drops (42 clustered beads)
+    const dropGeo = new THREE.SphereGeometry(1, 16, 16);
     const dp = dropGeo.attributes.position;
     for (let i = 0; i < dp.count; i++) {
       let x = dp.getX(i), y = dp.getY(i), z = dp.getZ(i);
-      const w = 1.12 - ((y + 1) * 0.5) * 0.36;
-      dp.setXYZ(i, x * w, y * 1.25, z * w * (z < 0 ? 0.35 : 0.72));
+      const w = 1.10 - ((y + 1) * 0.5) * 0.34;
+      dp.setXYZ(i, x * w, y * 1.22, z * w * (z < 0 ? 0.28 : 0.68));
     }
     dropGeo.computeVertexNormals();
-    const dropMat = new THREE.MeshPhysicalMaterial({ color: 0xeef8ff, transparent: true, opacity: 0.64, roughness: 0.02, metalness: 0.14, clearcoat: 1.0, envMapIntensity: 3.2, depthWrite: false });
-    const dropletsMesh = new THREE.InstancedMesh(dropGeo, dropMat, 340);
+    const dropMat = new THREE.MeshPhysicalMaterial({
+      color: 0xffffff,
+      transmission: 0.96,
+      opacity: 1.0,
+      transparent: true,
+      roughness: 0.0,
+      metalness: 0.0,
+      ior: 1.333,
+      thickness: 0.22,
+      reflectivity: 1.0,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.0,
+      specularIntensity: 1.0,
+      specularColor: new THREE.Color(0xffffff),
+      envMapIntensity: 2.2,
+    });
+    const DROP_COUNT = 42;
+    const dropletsMesh = new THREE.InstancedMesh(dropGeo, dropMat, DROP_COUNT);
     const dummy = new THREE.Object3D();
-    for (let i = 0; i < 340; i++) {
-      const y = -1.56 + Math.random() * 3.22, a = Math.random() * Math.PI * 2, r = getCanR(y) + 0.006, s = 0.011 + Math.pow(Math.random(), 2.0) * 0.034;
+    const clusters = [
+      { a: 0.45, y: 1.10 },
+      { a: 2.05, y: 0.35 },
+      { a: 3.70, y: 1.05 },
+      { a: 5.20, y: -0.45 },
+    ];
+    for (let i = 0; i < DROP_COUNT; i++) {
+      const c = clusters[i % clusters.length];
+      const a = c.a + (Math.random() - 0.5) * 0.72;
+      const y = Math.max(-1.45, Math.min(1.58, c.y + (Math.random() - 0.5) * 0.85));
+      const r = getCanR(y) + 0.004;
+      const s = 0.015 + Math.pow(Math.random(), 1.8) * 0.028;
       dummy.position.set(Math.cos(a) * r, y, Math.sin(a) * r);
       dummy.lookAt(Math.cos(a) * (r + 1), y, Math.sin(a) * (r + 1));
-      dummy.scale.set(s, s * (1.05 + Math.random() * 0.45), s);
+      dummy.scale.set(s, s * (1.05 + Math.random() * 0.35), s);
       dummy.updateMatrix(); dropletsMesh.setMatrixAt(i, dummy.matrix);
     }
     dropletsMesh.instanceMatrix.needsUpdate = true;
