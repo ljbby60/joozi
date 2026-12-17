@@ -7,12 +7,12 @@
   <link rel="icon" href="assets/joozi-logo.png" type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
       --accent: #FF7A00;
-      --glow: rgba(255, 122, 0, 0.24);
+      --glow: rgba(255, 122, 0, 0.22);
     }
     html, body {
       margin: 0;
@@ -23,21 +23,21 @@
       background:
         radial-gradient(55% 55% at 50% 48%, var(--glow) 0%, transparent 70%),
         #09090B;
-      color: #F4F4F6;
-      font-family: 'Space Grotesk', sans-serif;
+      color: #F2E7CC;
+      font-family: 'Cinzel', serif;
     }
     #canvas-container { position: fixed; inset: 0; cursor: grab; }
     #canvas-container:active { cursor: grabbing; }
     .glass-panel {
-      background: rgba(15, 15, 20, 0.76);
+      background: rgba(15, 14, 13, 0.82);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(223, 193, 123, 0.25);
     }
     .ctrl-btn.active {
-      background: #FFFFFF;
+      background: linear-gradient(135deg, #F6E6B4 0%, #DFC17B 55%, #C0974A 100%);
       color: #09090B;
-      border-color: #FFFFFF;
+      border-color: transparent;
     }
   </style>
   <script type="importmap">
@@ -55,18 +55,18 @@
   <header class="fixed top-4 inset-x-4 sm:inset-x-6 z-20 flex items-center justify-between pointer-events-none">
     <div class="glass-panel rounded-full px-5 py-2 flex items-center gap-3 pointer-events-auto">
       <img src="assets/joozi-logo.png" alt="JOOZI" class="h-7 w-auto object-contain" />
-      <span style="font-family:'JetBrains Mono',monospace" class="text-[10px] uppercase tracking-widest text-amber-200/80 border-l border-white/10 pl-3">3D Packaging Studio</span>
+      <span style="font-family:'Cinzel',serif" class="text-[10px] uppercase tracking-widest text-amber-200/80 border-l border-white/10 pl-3">3D Packaging Studio</span>
     </div>
 
     <div class="flex items-center gap-2 pointer-events-auto">
-      <a href="index.html" style="font-family:'JetBrains Mono',monospace" class="glass-panel rounded-full px-4 py-2 text-[11px] uppercase tracking-wider text-zinc-300 hover:text-white transition-colors">
+      <a href="index.html" style="font-family:'Cinzel',serif" class="glass-panel rounded-full px-4 py-2 text-[11px] uppercase tracking-wider text-zinc-300 hover:text-white transition-colors">
         ← Full Store
       </a>
     </div>
   </header>
 
   <div class="fixed top-20 left-1/2 -translate-x-1/2 z-10 pointer-events-none text-center">
-    <p style="font-family:'JetBrains Mono',monospace" class="text-[10px] uppercase tracking-[0.3em] text-zinc-400/80">Drag to orbit 360° • Scroll to zoom</p>
+    <p style="font-family:'Cinzel',serif" class="text-[10px] uppercase tracking-[0.3em] text-zinc-400/80">Drag to orbit 360° • Scroll to zoom</p>
   </div>
 
   <!-- Studio Control Dock -->
@@ -74,28 +74,28 @@
     <div class="glass-panel rounded-3xl p-3 sm:p-4 flex flex-wrap items-center justify-center gap-3 sm:gap-4 max-w-5xl pointer-events-auto shadow-2xl">
       <!-- Vessel Format -->
       <div class="flex items-center gap-1.5" role="group" aria-label="Vessel format">
-        <button data-format="can" class="format-btn ctrl-btn active rounded-full px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider border border-white/10 transition-all" style="font-family:'JetBrains Mono',monospace">Soda Can</button>
-        <button data-format="jar" class="format-btn ctrl-btn rounded-full px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider border border-white/10 text-zinc-300 hover:text-white transition-all" style="font-family:'JetBrains Mono',monospace">Powder Jar</button>
-        <button data-format="packet" class="format-btn ctrl-btn rounded-full px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider border border-white/10 text-zinc-300 hover:text-white transition-all" style="font-family:'JetBrains Mono',monospace">Stick Packet</button>
+        <button data-format="can" class="format-btn ctrl-btn active rounded-full px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider border border-white/10 transition-all" style="font-family:'Cinzel',serif">Soda Can</button>
+        <button data-format="jar" class="format-btn ctrl-btn rounded-full px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider border border-white/10 text-zinc-300 hover:text-white transition-all" style="font-family:'Cinzel',serif">Powder Jar</button>
+        <button data-format="packet" class="format-btn ctrl-btn rounded-full px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider border border-white/10 text-zinc-300 hover:text-white transition-all" style="font-family:'Cinzel',serif">Stick Packet</button>
       </div>
 
       <span class="hidden sm:block w-px h-6 bg-white/10"></span>
 
       <!-- Flavors -->
       <div class="flex items-center gap-1.5" role="group" aria-label="Flavor selector">
-        <button data-flavor="mango" class="flavor-btn ctrl-btn active rounded-full px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider border border-white/10 transition-all" style="font-family:'JetBrains Mono',monospace">Mango</button>
-        <button data-flavor="berry" class="flavor-btn ctrl-btn rounded-full px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider border border-white/10 text-zinc-300 hover:text-white transition-all" style="font-family:'JetBrains Mono',monospace">Berry</button>
-        <button data-flavor="citrus" class="flavor-btn ctrl-btn rounded-full px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider border border-white/10 text-zinc-300 hover:text-white transition-all" style="font-family:'JetBrains Mono',monospace">Citrus</button>
-        <button data-flavor="strawberry" class="flavor-btn ctrl-btn rounded-full px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider border border-white/10 text-zinc-300 hover:text-white transition-all" style="font-family:'JetBrains Mono',monospace">Strawberry</button>
+        <button data-flavor="mango" class="flavor-btn ctrl-btn active rounded-full px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider border border-white/10 transition-all" style="font-family:'Cinzel',serif">Mango</button>
+        <button data-flavor="berry" class="flavor-btn ctrl-btn rounded-full px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider border border-white/10 text-zinc-300 hover:text-white transition-all" style="font-family:'Cinzel',serif">Berry</button>
+        <button data-flavor="citrus" class="flavor-btn ctrl-btn rounded-full px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider border border-white/10 text-zinc-300 hover:text-white transition-all" style="font-family:'Cinzel',serif">Citrus</button>
+        <button data-flavor="strawberry" class="flavor-btn ctrl-btn rounded-full px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider border border-white/10 text-zinc-300 hover:text-white transition-all" style="font-family:'Cinzel',serif">Strawberry</button>
       </div>
 
       <span class="hidden sm:block w-px h-6 bg-white/10"></span>
 
       <!-- Toggles -->
       <div class="flex items-center gap-1.5">
-        <button id="toggle-spin" class="ctrl-btn active rounded-full px-3 py-1.5 text-[11px] uppercase tracking-wider border border-white/10 transition-all" style="font-family:'JetBrains Mono',monospace">Spin: ON</button>
-        <button id="toggle-drops" class="ctrl-btn active rounded-full px-3 py-1.5 text-[11px] uppercase tracking-wider border border-white/10 transition-all" style="font-family:'JetBrains Mono',monospace">Droplets: ON</button>
-        <button id="reset-cam" class="rounded-full px-3 py-1.5 text-[11px] uppercase tracking-wider border border-white/15 text-zinc-300 hover:text-white hover:bg-white/10 transition-all" style="font-family:'JetBrains Mono',monospace">Reset</button>
+        <button id="toggle-spin" class="ctrl-btn active rounded-full px-3 py-1.5 text-[11px] uppercase tracking-wider border border-white/10 transition-all" style="font-family:'Cinzel',serif">Spin: ON</button>
+        <button id="toggle-drops" class="ctrl-btn active rounded-full px-3 py-1.5 text-[11px] uppercase tracking-wider border border-white/10 transition-all" style="font-family:'Cinzel',serif">Droplets: ON</button>
+        <button id="reset-cam" class="rounded-full px-3 py-1.5 text-[11px] uppercase tracking-wider border border-white/15 text-zinc-300 hover:text-white hover:bg-white/10 transition-all" style="font-family:'Cinzel',serif">Reset</button>
       </div>
     </div>
   </div>
@@ -176,57 +176,66 @@
       }
     }
 
+    function goldGrad(ctx, x0, y0, x1, y1) {
+      const g = ctx.createLinearGradient(x0, y0, x1, y1);
+      g.addColorStop(0, '#FFF1C2'); g.addColorStop(0.4, '#E4C478'); g.addColorStop(0.7, '#B88F41'); g.addColorStop(1, '#F3DDA0');
+      return g;
+    }
+
     function redrawAll(f) {
       // Can
       const c = canCanvas.getContext('2d');
-      c.fillStyle = '#0B0B10'; c.fillRect(0, 0, 2048, 1024);
+      c.fillStyle = '#0A0A0D'; c.fillRect(0, 0, 2048, 1024);
       const g = c.createLinearGradient(40, 0, 880, 1024);
-      g.addColorStop(0, '#111116'); g.addColorStop(0.5, f.labelBg1); g.addColorStop(0.9, f.labelBg2);
+      g.addColorStop(0, '#0F0E11'); g.addColorStop(0.5, f.labelBg1); g.addColorStop(0.92, f.labelBg2);
       c.fillStyle = g; c.fillRect(40, 38, 860, 948);
-      c.fillStyle = '#DFC17B'; c.fillRect(0, 34, 2048, 6); c.fillRect(0, 984, 2048, 6);
+      c.fillStyle = goldGrad(c, 0, 0, 2048, 0); c.fillRect(0, 32, 2048, 6); c.fillRect(0, 986, 2048, 6);
       c.textAlign = 'center';
-      drawLogo(c, 470, 305, 620, 340);
+      drawLogo(c, 470, 305, 620, 330);
       const [w1, w2] = f.shortName.split(' ');
-      c.fillStyle = '#FFFFFF'; c.font = '800 94px "Syne", sans-serif'; c.fillText(w1, 470, 588);
-      c.fillStyle = f.accent; c.fillText(w2 || '', 470, 682);
-      c.fillStyle = '#FFFFFF'; c.font = '700 24px "JetBrains Mono", monospace';
+      c.fillStyle = goldGrad(c, 180, 515, 760, 695); c.font = '700 88px "Cinzel", serif';
+      c.fillText(w1, 470, 586); c.fillText(w2 || '', 470, 678);
+      c.fillStyle = '#F5E4B0'; c.font = '600 22px "Cinzel", serif';
       c.fillText(`${f.calories} CAL   •   ${f.hydration}MG ELECTROLYTES   •   12 FL OZ`, 470, 845);
-      c.textAlign = 'left'; c.fillStyle = '#DFC17B'; c.font = '700 28px "JetBrains Mono", monospace';
+      c.textAlign = 'left'; c.fillStyle = '#DFC17B'; c.font = '700 28px "Cinzel", serif';
       c.fillText('JOOZI SPARKLING HYDRATION', 1080, 220);
-      c.fillStyle = '#E4E4E7'; c.font = '600 32px "Space Grotesk", sans-serif';
+      c.fillStyle = '#EFE3C6'; c.font = '600 34px "Cormorant Garamond", serif';
       c.fillText(`Calories: ${f.calories}   •   Electrolytes: ${f.hydration}mg`, 1080, 320);
       c.fillText(`Highlight: ${f.boost}`, 1080, 390);
-      c.fillStyle = '#A1A1AA'; c.font = '500 26px "Space Grotesk", sans-serif';
+      c.fillStyle = '#D8C79F'; c.font = 'italic 500 30px "Cormorant Garamond", serif';
       c.fillText(f.sub, 1080, 480);
       canTex.needsUpdate = true;
 
       // Jar
       const j = jarCanvas.getContext('2d');
-      j.fillStyle = '#101014'; j.fillRect(0, 0, 2048, 1024);
-      j.fillStyle = f.accent; j.fillRect(0, 1000, 2048, 24);
-      j.fillStyle = '#DFC17B'; j.fillRect(0, 28, 2048, 4);
+      j.fillStyle = '#0E0D0C'; j.fillRect(0, 0, 2048, 1024);
+      j.fillStyle = goldGrad(j, 0, 0, 2048, 0); j.fillRect(0, 26, 2048, 5); j.fillRect(0, 994, 2048, 5);
       j.textAlign = 'center';
-      j.fillStyle = '#DFC17B'; j.font = '700 24px "JetBrains Mono", monospace';
+      j.fillStyle = '#DFC17B'; j.font = '600 22px "Cinzel", serif';
       j.fillText('DAILY HYDRATION POWDER  •  30 SCOOPS', 480, 120);
       drawLogo(j, 480, 315, 580, 310);
-      j.fillStyle = '#FFFFFF'; j.font = '800 84px "Syne", sans-serif'; j.fillText(f.shortName, 480, 560);
-      j.fillStyle = f.accent; j.font = '600 26px "Space Grotesk", sans-serif'; j.fillText(f.sub, 480, 626);
+      j.fillStyle = goldGrad(j, 160, 480, 800, 580); j.font = '700 78px "Cinzel", serif'; j.fillText(f.shortName, 480, 560);
+      j.fillStyle = '#EFE3C6'; j.font = 'italic 600 32px "Cormorant Garamond", serif'; j.fillText(f.sub, 480, 624);
       jarTex.needsUpdate = true;
 
       // Packet
       const p = pktCanvas.getContext('2d');
       const pg = p.createLinearGradient(0, 0, 1024, 2048);
-      pg.addColorStop(0, '#121218'); pg.addColorStop(0.55, f.labelBg1); pg.addColorStop(1, f.labelBg2);
+      pg.addColorStop(0, '#0F0E11'); pg.addColorStop(0.55, f.labelBg1); pg.addColorStop(1, f.labelBg2);
       p.fillStyle = pg; p.fillRect(0, 0, 1024, 2048);
       p.textAlign = 'center';
-      p.fillStyle = '#DFC17B'; p.font = '700 28px "JetBrains Mono", monospace';
+      p.fillStyle = '#DFC17B'; p.font = '600 26px "Cinzel", serif';
       p.fillText('TEAR HERE  •  POUR IN 12 OZ WATER', 512, 150);
       drawLogo(p, 512, 560, 780, 420);
-      p.fillStyle = '#FFFFFF'; p.font = '800 116px "Syne", sans-serif'; p.fillText(w1, 512, 985);
-      p.fillStyle = f.accent; p.fillText(w2 || '', 512, 1105);
-      p.fillStyle = '#DFC17B'; p.font = '700 30px "JetBrains Mono", monospace';
+      p.fillStyle = goldGrad(p, 140, 880, 884, 1140); p.font = '700 108px "Cinzel", serif';
+      p.fillText(w1, 512, 980); p.fillText(w2 || '', 512, 1100);
+      p.fillStyle = '#F5E4B0'; p.font = '600 28px "Cinzel", serif';
       p.fillText(`${f.hydration}MG ELECTROLYTES  •  9G STICK`, 512, 1460);
       pktTex.needsUpdate = true;
+    }
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => redrawAll(FLAVORS[activeFlavorKey]));
     }
 
     const rootGroup = new THREE.Group();
