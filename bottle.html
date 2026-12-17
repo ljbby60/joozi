@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JOOZIE — Three.js 3D Bottle Studio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2309090B'/%3E%3Ccircle cx='32' cy='32' r='18' fill='%23FF7A00'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --accent: #FF7A00;
+      --glow: rgba(255, 122, 0, 0.24);
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background:
+        radial-gradient(55% 55% at 50% 48%, var(--glow) 0%, transparent 70%),
+        #09090B;
+      color: #F4F4F6;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    #canvas-container {
+      position: fixed;
+      inset: 0;
+      cursor: grab;
+    }
+    #canvas-container:active {
+      cursor: grabbing;
+    }
+    .glass-panel {
+      background: rgba(15, 15, 20, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .ctrl-btn.active {
+      background: #FFFFFF;
+      color: #09090B;
+      border-color: #FFFFFF;
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <!-- Top Bar -->
+  <header class="fixed top-4 inset-x-4 sm:inset-x-6 z-20 flex items-center justify-between pointer-events-none">
+    <div class="glass-panel rounded-full px-5 py-2.5 flex items-center gap-3 pointer-events-auto">
+      <span id="accent-dot" class="w-2.5 h-2.5 rounded-full" style="background: var(--accent);"></span>
+      <span style="font-family:'Syne',sans-serif" class="font-extrabold tracking-tight text-white text-lg">JOOZIE</span>
+      <span style="font-family:'JetBrains Mono',monospace" class="text-[10px] uppercase tracking-widest text-zinc-400 border-l border-white/10 pl-3">Three.js 3D Bottle Studio</span>
+    </div>
+
+    <div class="flex items-center gap-2 pointer-events-auto">
+      <a href="index.html" style="font-family:'JetBrains Mono',monospace" class="glass-panel rounded-full px-4 py-2 text-[11px] uppercase tracking-wider text-zinc-300 hover:text-white transition-colors">
+        ← Full Store
+      </a>
+    </div>
+  </header>
+
+  <!-- Bottom Interactive Studio Dock -->
+  <div class="fixed bottom-5 inset-x-4 z-20 flex justify-center pointer-events-none">
+    <div class="glass-panel rounded-3xl p-3 sm:p-4 flex flex-wrap items-center justify-center gap-3 sm:gap-4 max-w-4xl pointer-events-auto shadow-2xl">
+      <!-- Flavors -->
+      <div class="flex items-center gap-1.5" role="group" aria-label="Flavor selector">
+        <button data-flavor="mango" class="flavor-btn ctrl-btn active rounded-full px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider border border-white/10 transition-all" style="font-family:'JetBrains Mono',monospace">Mango</button>
+        <button data-flavor="berry" class="flavor-btn ctrl-btn rounded-full px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider border border-white/10 text-zinc-300 hover:text-white transition-all" style="font-family:'JetBrains Mono',monospace">Berry</button>
+        <button data-flavor="citrus" class="flavor-btn ctrl-btn rounded-full px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider border border-white/10 text-zinc-300 hover:text-white transition-all" style="font-family:'JetBrains Mono',monospace">Citrus</button>
+        <button data-flavor="strawberry" class="flavor-btn ctrl-btn rounded-full px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider border border-white/10 text-zinc-300 hover:text-white transition-all" style="font-family:'JetBrains Mono',monospace">Strawberry</button>
+      </div>
+
+      <span class="hidden sm:block w-px h-6 bg-white/10"></span>
+
+      <!-- Finish -->
+      <div class="flex items-center gap-1.5" role="group" aria-label="Material finish">
+        <button data-finish="glass" class="finish-btn ctrl-btn active rounded-full px-3 py-1.5 text-[11px] uppercase tracking-wider border border-white/10 transition-all" style="font-family:'JetBrains Mono',monospace">Glass</button>
+        <button data-finish="frosted" class="finish-btn ctrl-btn rounded-full px-3 py-1.5 text-[11px] uppercase tracking-wider border border-white/10 text-zinc-300 hover:text-white transition-all" style="font-family:'JetBrains Mono',monospace">Frosted</button>
+        <button data-finish="wireframe" class="finish-btn ctrl-btn rounded-full px-3 py-1.5 text-[11px] uppercase tracking-wider border border-white/10 text-zinc-300 hover:text-white transition-all" style="font-family:'JetBrains Mono',monospace">Mesh</button>
+      </div>
+
+      <span class="hidden sm:block w-px h-6 bg-white/10"></span>
+
+      <!-- Toggles -->
+      <div class="flex items-center gap-1.5">
+        <button id="toggle-spin" class="ctrl-btn active rounded-full px-3 py-1.5 text-[11px] uppercase tracking-wider border border-white/10 transition-all" style="font-family:'JetBrains Mono',monospace">Spin: ON</button>
+        <button id="toggle-drops" class="ctrl-btn active rounded-full px-3 py-1.5 text-[11px] uppercase tracking-wider border border-white/10 transition-all" style="font-family:'JetBrains Mono',monospace">Droplets: ON</button>
+        <button id="reset-cam" class="rounded-full px-3 py-1.5 text-[11px] uppercase tracking-wider border border-white/15 text-zinc-300 hover:text-white hover:bg-white/10 transition-all" style="font-family:'JetBrains Mono',monospace">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle Drag Hint -->
+  <div class="fixed top-20 left-1/2 -translate-x-1/2 z-10 pointer-events-none text-center">
+    <p style="font-family:'JetBrains Mono',monospace" class="text-[10px] uppercase tracking-[0.3em] text-zinc-400/80">Drag to orbit 360° • Scroll to zoom</p>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    const FLAVORS = {
+      mango: {
+        code: 'FLV-01',
+        shortName: 'MANGO SURGE',
+        sub: 'TROPICAL MANGO • BLOOD ORANGE • SEA SALT',
+        calories: 45,
+        sugar: '6g',
+        hydration: '420',
+        sku: '8 49201 00104 7',
+        ingredients: 'Tropical Mango Puree, Blood Orange Juice, Pacific Sea Salt, Filtered Spring Water, Vitamin C.',
+        accent: '#FF7A00',
+        glow: 'rgba(255, 122, 0, 0.25)',
+        liquidHex: 0xff7b00,
+        attenuationHex: 0xff4500,
+        capHex: 0xff8c1a,
+        labelBg1: '#14110E',
+        labelBg2: '#FF6B00',
+      },
+      berry: {
+        code: 'FLV-02',
+        shortName: 'BERRY GLITCH',
+        sub: 'WILD BLUEBERRY • TART RASPBERRY • ACAI',
+        calories: 45,
+        sugar: '5g',
+        hydration: '480',
+        sku: '8 49201 00208 2',
+        ingredients: 'Wild Blueberry Extract, Tart Raspberry Juice, Organic Acai Extract, Blue Agave Nectar, Electrolytes.',
+        accent: '#8B5CF6',
+        glow: 'rgba(139, 92, 246, 0.26)',
+        liquidHex: 0x6d28d9,
+        attenuationHex: 0x3b82f6,
+        capHex: 0x7c3aed,
+        labelBg1: '#110E1A',
+        labelBg2: '#6D28D9',
+      },
+      citrus: {
+        code: 'FLV-03',
+        shortName: 'CITRUS VOLTAGE',
+        sub: 'YUZU • MEYER LEMON • WHITE PEACH',
+        calories: 40,
+        sugar: '5g',
+        hydration: '390',
+        sku: '8 49201 00312 6',
+        ingredients: 'Japanese Yuzu Juice, Meyer Lemon Press, White Peach Nectar, Green Tea Caffeine, Organic Cane Sugar.',
+        accent: '#A3E635',
+        glow: 'rgba(163, 230, 53, 0.22)',
+        liquidHex: 0x84cc16,
+        attenuationHex: 0x0d9488,
+        capHex: 0x84cc16,
+        labelBg1: '#0D1512',
+        labelBg2: '#15803D',
+      },
+      strawberry: {
+        code: 'FLV-04',
+        shortName: 'STRAWBERRY DRIP',
+        sub: 'CRUSHED STRAWBERRY • PINK GUAVA • HIBISCUS',
+        calories: 45,
+        sugar: '7g',
+        hydration: '510',
+        sku: '8 49201 00419 2',
+        ingredients: 'Crushed Strawberry Puree, Pink Guava Nectar, Steeped Hibiscus Tea, Organic Coconut Water.',
+        accent: '#F43F5E',
+        glow: 'rgba(244, 63, 94, 0.25)',
+        liquidHex: 0xe11d48,
+        attenuationHex: 0xfb7185,
+        capHex: 0xf43f5e,
+        labelBg1: '#180D12',
+        labelBg2: '#E11D48',
+      },
+    };
+
+    // =========================================================
+    // 1. SCENE, CAMERA, RENDERER & ORBIT CONTROLS
+    // =========================================================
+    const container = document.getElementById('canvas-container');
+    const scene = new THREE.Scene();
+
+    const camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(0, 0.35, 7.6);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.22;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    container.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.minDistance = 4.2;
+    controls.maxDistance = 12.5;
+    controls.target.set(0, 0.05, 0);
+
+    // =========================================================
+    // 2. PROCEDURAL STUDIO SOFTBOX ENVIRONMENT (PMREM)
+    // =========================================================
+    function buildStudioEnvironment() {
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      const envScene = new THREE.Scene();
+      envScene.background = new THREE.Color(0x09090d);
+
+      const softbox = (w, h, color, pos, rot) => {
+        const m = new THREE.Mesh(
+          new THREE.PlaneGeometry(w, h),
+          new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide })
+        );
+        m.position.set(...pos);
+        m.rotation.set(...rot);
+        envScene.add(m);
+      };
+
+      softbox(4.5, 13, 0xffffff, [6.5, 2.5, 5.5], [0, -0.8, 0]);
+      softbox(3.5, 13, 0xdbeafe, [-7, 2.0, -4], [0, 1.1, 0]);
+      softbox(10, 10, 0xffffff, [0, 9.5, 0], [Math.PI / 2, 0, 0]);
+      softbox(3.2, 11, 0xfff1e6, [6.5, -1, -6], [0, -2.2, 0]);
+      softbox(14, 14, 0x16161d, [0, -8, 0], [-Math.PI / 2, 0, 0]);
+
+      const rt = pmrem.fromScene(envScene, 0.032);
+      pmrem.dispose();
+      return rt.texture;
+    }
+
+    scene.environment = buildStudioEnvironment();
+
+    // Three-point studio lighting + flavor rim light
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x161620, 0.6));
+
+    const keyLight = new THREE.DirectionalLight(0xfffaf2, 2.6);
+    keyLight.position.set(5, 7, 7);
+    scene.add(keyLight);
+
+    const fillLight = new THREE.DirectionalLight(0xe0f2fe, 1.1);
+    fillLight.position.set(-6, 1.5, 4);
+    scene.add(fillLight);
+
+    const rimLight = new THREE.PointLight(FLAVORS.mango.liquidHex, 9.5, 18);
+    rimLight.position.set(-3.2, 2.4, -3.5);
+    scene.add(rimLight);
+
+    const baseGlowLight = new THREE.PointLight(FLAVORS.mango.attenuationHex, 5.0, 10);
+    baseGlowLight.position.set(1.2, -3.0, 2.0);
+    scene.add(baseGlowLight);
+
+    // Subtle reflective studio pedestal shadow disc
+    const floorMat = new THREE.MeshStandardMaterial({
+      color: 0x0b0b0f,
+      roughness: 0.25,
+      metalness: 0.4,
+      transparent: true,
+      opacity: 0.45,
+    });
+    const floorDisc = new THREE.Mesh(new THREE.CircleGeometry(3.2, 64), floorMat);
+    floorDisc.rotation.x = -Math.PI / 2;
+    floorDisc.position.y = -2.14;
+    scene.add(floorDisc);
+
+    // =========================================================
+    // 3. PROCEDURAL BOTTLE PROFILE & HELPER FUNCTIONS
+    // =========================================================
+    // Outer glass profile with recessed punt at the base & ergonomic waist
+    const outerProfile = [
+      new THREE.Vector2(0.0, -1.86),   // Center of recessed glass punt
+      new THREE.Vector2(0.32, -1.90),
+      new THREE.Vector2(0.50, -2.04),  // Bottom outer contact ring
+      new THREE.Vector2(0.68, -2.04),
+      new THREE.Vector2(0.77, -1.95),
+      new THREE.Vector2(0.80, -1.78),
+      new THREE.Vector2(0.80, -0.40),
+      new THREE.Vector2(0.775, 0.20),  // Subtle ergonomic waist contour
+      new THREE.Vector2(0.80, 0.72),
+      new THREE.Vector2(0.75, 1.04),
+      new THREE.Vector2(0.56, 1.38),   // Smooth curved shoulder
+      new THREE.Vector2(0.37, 1.66),
+      new THREE.Vector2(0.34, 1.88),
+      new THREE.Vector2(0.365, 1.96),  // Neck collar ridge
+      new THREE.Vector2(0.335, 2.02),
+    ];
+
+    // Helper: interpolate bottle outer radius at any Y coordinate (for placing 3D droplets!)
+    function getOuterRadiusAtY(y) {
+      for (let i = 0; i < outerProfile.length - 1; i++) {
+        const a = outerProfile[i];
+        const b = outerProfile[i + 1];
+        if ((y >= a.y && y <= b.y) || (y >= b.y && y <= a.y)) {
+          if (Math.abs(b.y - a.y) < 1e-4) return b.x;
+          const t = (y - a.y) / (b.y - a.y);
+          return a.x + (b.x - a.x) * t;
+        }
+      }
+      return 0.79;
+    }
+
+    // Procedural mist roughness + knurl cap + top logo textures
+    function createMistRoughnessMap() {
+      const c = document.createElement('canvas');
+      c.width = 512;
+      c.height = 512;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#242424';
+      ctx.fillRect(0, 0, 512, 512);
+      for (let i = 0; i < 4500; i++) {
+        const x = Math.random() * 512;
+        const y = Math.random() * 512;
+        const r = Math.random() * 1.4 + 0.3;
+        ctx.fillStyle = `rgba(255,255,255,${Math.random() * 0.16})`;
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(3, 3);
+      return tex;
+    }
+
+    function createCapKnurlMap() {
+      const c = document.createElement('canvas');
+      c.width = 512;
+      c.height = 128;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#000';
+      ctx.fillRect(0, 0, 512, 128);
+      const ridges = 72;
+      const step = 512 / ridges;
+      for (let i = 0; i < ridges; i++) {
+        const g = ctx.createLinearGradient(i * step, 0, (i + 1) * step, 0);
+        g.addColorStop(0, '#0a0a0a');
+        g.addColorStop(0.5, '#ffffff');
+        g.addColorStop(1, '#0a0a0a');
+        ctx.fillStyle = g;
+        ctx.fillRect(i * step, 12, step, 104);
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = THREE.RepeatWrapping;
+      return tex;
+    }
+
+    function createCapTopTexture() {
+      const c = document.createElement('canvas');
+      c.width = 512;
+      c.height = 512;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#141418';
+      ctx.fillRect(0, 0, 512, 512);
+      ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+      ctx.lineWidth = 8;
+      ctx.beginPath();
+      ctx.arc(256, 256, 210, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 180px "Syne", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('J', 256, 266);
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    // 360° Bottle Label Canvas Texture
+    const labelCanvas = document.createElement('canvas');
+    labelCanvas.width = 2048;
+    labelCanvas.height = 1024;
+    const labelTexture = new THREE.CanvasTexture(labelCanvas);
+    labelTexture.colorSpace = THREE.SRGBColorSpace;
+    labelTexture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    labelTexture.wrapS = THREE.RepeatWrapping;
+
+    function wrapText(ctx, text, x, y, maxW, lineH) {
+      const words = text.split(' ');
+      let line = '';
+      let cy = y;
+      for (let i = 0; i < words.length; i++) {
+        const test = line + words[i] + ' ';
+        if (ctx.measureText(test).width > maxW && i > 0) {
+          ctx.fillText(line, x, cy);
+          line = words[i] + ' ';
+          cy += lineH;
+        } else {
+          line = test;
+        }
+      }
+      ctx.fillText(line, x, cy);
+    }
+
+    function drawLabel(flavor) {
+      const ctx = labelCanvas.getContext('2d');
+      const W = 2048, H = 1024;
+
+      ctx.fillStyle = '#0A0A0E';
+      ctx.fillRect(0, 0, W, H);
+
+      // Front hype block
+      const fg = ctx.createLinearGradient(50, 0, 860, H);
+      fg.addColorStop(0, flavor.accent);
+      fg.addColorStop(0.65, flavor.labelBg2);
+      fg.addColorStop(1, flavor.labelBg1);
+      ctx.fillStyle = fg;
+      ctx.fillRect(40, 44, 860, H - 88);
+
+      // Diagonal stripes
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(40, 44, 860, H - 88);
+      ctx.clip();
+      ctx.fillStyle = 'rgba(0,0,0,0.16)';
+      for (let i = -300; i < 1100; i += 95) {
+        ctx.beginPath();
+        ctx.moveTo(i, 0);
+        ctx.lineTo(i + 42, 0);
+        ctx.lineTo(i - 220, H);
+        ctx.lineTo(i - 262, H);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+
+      // Metallic trim lines
+      ctx.fillStyle = 'rgba(255,255,255,0.88)';
+      ctx.fillRect(0, 40, W, 5);
+      ctx.fillRect(0, H - 45, W, 5);
+
+      // FRONT PANEL
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#09090B';
+      ctx.fillRect(280, 94, 380, 46);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '700 22px "JetBrains Mono", monospace';
+      ctx.fillText(`JOOZIE  •  ${flavor.code}  •  DROP 01`, 470, 125);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 156px "Syne", sans-serif';
+      ctx.fillText('JOOZIE', 470, 326);
+
+      ctx.fillStyle = '#09090B';
+      ctx.fillRect(145, 378, 650, 10);
+
+      const [w1, w2] = flavor.shortName.split(' ');
+      ctx.fillStyle = '#09090B';
+      ctx.font = '800 108px "Syne", sans-serif';
+      ctx.fillText(w1, 470, 505);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillText(w2 || '', 470, 612);
+
+      ctx.fillStyle = 'rgba(255,255,255,0.92)';
+      ctx.font = '600 24px "Space Grotesk", sans-serif';
+      ctx.fillText(flavor.sub, 470, 688);
+
+      ctx.fillStyle = 'rgba(9,9,11,0.84)';
+      ctx.fillRect(105, 765, 730, 96);
+      ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(105, 765, 730, 96);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '700 23px "JetBrains Mono", monospace';
+      ctx.fillText(`${flavor.calories} CAL   |   ${flavor.hydration}MG ELECTROLYTES   |   16 FL OZ`, 470, 822);
+
+      // SIDE PANEL: NUTRITION FACTS
+      const nx = 965, ny = 96, nw = 455, nh = 830;
+      ctx.fillStyle = '#121217';
+      ctx.fillRect(nx, ny, nw, nh);
+      ctx.strokeStyle = 'rgba(255,255,255,0.75)';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(nx, ny, nw, nh);
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 48px "Space Grotesk", sans-serif';
+      ctx.fillText('Nutrition Facts', nx + 24, ny + 64);
+      ctx.font = '700 23px "Space Grotesk", sans-serif';
+      ctx.fillText('Serving size        1 Bottle (473mL)', nx + 24, ny + 124);
+      ctx.fillRect(nx + 22, ny + 148, nw - 44, 14);
+      ctx.font = '800 54px "Space Grotesk", sans-serif';
+      ctx.fillText('Calories', nx + 24, ny + 242);
+      ctx.textAlign = 'right';
+      ctx.fillStyle = flavor.accent;
+      ctx.font = '800 68px "Syne", sans-serif';
+      ctx.fillText(String(flavor.calories), nx + nw - 24, ny + 245);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(nx + 22, ny + 270, nw - 44, 7);
+
+      const rows = [
+        ['Total Fat 0g', '0%'],
+        ['Sodium 160mg', '7%'],
+        ['Total Carb 9g', '3%'],
+        [`  Total Sugars ${flavor.sugar}`, ''],
+        ['Potassium 260mg', '6%'],
+        ['Vitamin C 108mg', '120%'],
+      ];
+      let ry = ny + 318;
+      rows.forEach(([l, r]) => {
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#F4F4F5';
+        ctx.font = '600 22px "Space Grotesk", sans-serif';
+        ctx.fillText(l, nx + 24, ry);
+        if (r) {
+          ctx.textAlign = 'right';
+          ctx.font = '700 22px "JetBrains Mono", monospace';
+          ctx.fillText(r, nx + nw - 24, ry);
+        }
+        ctx.fillStyle = 'rgba(255,255,255,0.22)';
+        ctx.fillRect(nx + 22, ry + 14, nw - 44, 2);
+        ry += 48;
+      });
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = flavor.accent;
+      ctx.font = '700 20px "JetBrains Mono", monospace';
+      ctx.fillText('CLEAN INGREDIENTS:', nx + 24, ry + 26);
+      ctx.fillStyle = '#E4E4E7';
+      ctx.font = '500 20px "Space Grotesk", sans-serif';
+      wrapText(ctx, flavor.ingredients, nx + 24, ry + 60, nw - 48, 28);
+
+      // BACK PANEL: MANIFESTO & BARCODE
+      const bx = 1500;
+      ctx.fillStyle = flavor.accent;
+      ctx.font = '700 22px "JetBrains Mono", monospace';
+      ctx.fillText('/// COLD-PRESSED HYDRATION', bx, 145);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 54px "Syne", sans-serif';
+      ctx.fillText('DRINK', bx, 225);
+      ctx.fillText('THE DROP.', bx, 285);
+      ctx.fillStyle = '#A1A1AA';
+      ctx.font = '400 23px "Space Grotesk", sans-serif';
+      wrapText(ctx, 'Small-batch cold-pressed hydration with real fruit and crisp electrolytes. Zero synthetic dyes. Serve ice cold.', bx, 345, 470, 34);
+
+      const barX = bx, barY = 640, barW = 360, barH = 225;
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(barX, barY, barW, barH);
+      let cx = barX + 24;
+      const seed = flavor.sku.replace(/\s+/g, '');
+      for (let i = 0; i < 48; i++) {
+        const d = parseInt(seed[i % seed.length], 10) || 3;
+        const w = i % 5 === 0 ? 6 : d % 3 === 0 ? 4 : 2;
+        const g = d % 2 === 0 ? 4 : 3;
+        if (cx + w < barX + barW - 22) {
+          ctx.fillStyle = '#09090B';
+          ctx.fillRect(cx, barY + 20, w, barH - 64);
+        }
+        cx += w + g;
+      }
+      ctx.fillStyle = '#09090B';
+      ctx.font = '700 24px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(flavor.sku, barX + barW / 2, barY + barH - 14);
+
+      labelTexture.needsUpdate = true;
+    }
+
+    // =========================================================
+    // 4. ASSEMBLE THE 3D JOOZIE BOTTLE
+    // =========================================================
+    const bottleGroup = new THREE.Group();
+    scene.add(bottleGroup);
+
+    // 4a. Outer Glass Shell
+    const mistRoughness = createMistRoughnessMap();
+    const glassMat = new THREE.MeshPhysicalMaterial({
+      color: 0xffffff,
+      transmission: 0.94,
+      opacity: 1,
+      transparent: true,
+      roughness: 0.08,
+      roughnessMap: mistRoughness,
+      metalness: 0.0,
+      ior: 1.52,
+      thickness: 0.55,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.04,
+      envMapIntensity: 1.55,
+    });
+    const glassMesh = new THREE.Mesh(new THREE.LatheGeometry(outerProfile, 96), glassMat);
+    bottleGroup.add(glassMesh);
+
+    // 4b. Inner Liquid Volume + Meniscus Highlight Ring
+    const liquidProfile = [
+      new THREE.Vector2(0.0, -1.78),
+      new THREE.Vector2(0.46, -1.92),
+      new THREE.Vector2(0.68, -1.91),
+      new THREE.Vector2(0.735, -1.78),
+      new THREE.Vector2(0.735, -0.40),
+      new THREE.Vector2(0.71, 0.20),
+      new THREE.Vector2(0.735, 0.70),
+      new THREE.Vector2(0.67, 1.02),
+      new THREE.Vector2(0.50, 1.32),
+      new THREE.Vector2(0.46, 1.38),
+      new THREE.Vector2(0.0, 1.34),
+    ];
+    const liquidMat = new THREE.MeshPhysicalMaterial({
+      color: new THREE.Color(FLAVORS.mango.liquidHex),
+      emissive: new THREE.Color(FLAVORS.mango.liquidHex),
+      emissiveIntensity: 0.16,
+      transmission: 0.38,
+      roughness: 0.12,
+      metalness: 0.02,
+      ior: 1.333,
+      thickness: 1.5,
+      attenuationColor: new THREE.Color(FLAVORS.mango.attenuationHex),
+      attenuationDistance: 1.0,
+    });
+    const liquidMesh = new THREE.Mesh(new THREE.LatheGeometry(liquidProfile, 72), liquidMat);
+    bottleGroup.add(liquidMesh);
+
+    const meniscusRing = new THREE.Mesh(
+      new THREE.TorusGeometry(0.46, 0.014, 14, 64),
+      new THREE.MeshPhysicalMaterial({
+        color: 0xffffff,
+        transmission: 0.9,
+        roughness: 0.05,
+        ior: 1.33,
+        clearcoat: 1.0,
+      })
+    );
+    meniscusRing.rotation.x = Math.PI / 2;
+    meniscusRing.position.y = 1.37;
+    bottleGroup.add(meniscusRing);
+
+    // 4c. 360° Custom Wrapped Label
+    const labelMat = new THREE.MeshStandardMaterial({
+      map: labelTexture,
+      roughness: 0.24,
+      metalness: 0.08,
+      envMapIntensity: 0.95,
+    });
+    const labelMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.804, 0.804, 2.22, 96, 1, true), labelMat);
+    labelMesh.position.y = -0.52;
+    labelMesh.rotation.y = Math.PI * 0.98;
+    bottleGroup.add(labelMesh);
+
+    // 4d. Knurled Metallic Cap + Embossed Top + Tamper Collar
+    const capMat = new THREE.MeshStandardMaterial({
+      color: new THREE.Color(FLAVORS.mango.capHex),
+      metalness: 0.9,
+      roughness: 0.2,
+      bumpMap: createCapKnurlMap(),
+      bumpScale: 0.028,
+      envMapIntensity: 1.5,
+    });
+    const capMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.37, 0.38, 0.36, 72), capMat);
+    capMesh.position.y = 2.11;
+    bottleGroup.add(capMesh);
+
+    const capTopMesh = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.34, 0.37, 0.045, 72),
+      new THREE.MeshStandardMaterial({
+        map: createCapTopTexture(),
+        metalness: 0.85,
+        roughness: 0.2,
+      })
+    );
+    capTopMesh.position.y = 2.31;
+    bottleGroup.add(capTopMesh);
+
+    const collarMesh = new THREE.Mesh(
+      new THREE.TorusGeometry(0.365, 0.028, 16, 56),
+      new THREE.MeshStandardMaterial({ color: 0xe4e4e7, metalness: 0.96, roughness: 0.14 })
+    );
+    collarMesh.rotation.x = Math.PI / 2;
+    collarMesh.position.y = 1.90;
+    bottleGroup.add(collarMesh);
+
+    // 4e. 280 Real 3D Instanced Condensation Droplets hugging the glass surface!
+    const DROP_COUNT = 280;
+    const dropGeo = new THREE.SphereGeometry(1, 10, 10);
+    const dropMat = new THREE.MeshPhysicalMaterial({
+      color: 0xffffff,
+      transmission: 0.96,
+      roughness: 0.02,
+      ior: 1.333,
+      thickness: 0.15,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.02,
+    });
+    const dropletsMesh = new THREE.InstancedMesh(dropGeo, dropMat, DROP_COUNT);
+    const dummy = new THREE.Object3D();
+
+    for (let i = 0; i < DROP_COUNT; i++) {
+      // Concentrate droplets on upper shoulder, neck, and lower glass rim (plus a few across label)
+      const band = Math.random();
+      let y;
+      if (band < 0.48) y = 0.65 + Math.random() * 1.05;       // Upper glass shoulder & neck
+      else if (band < 0.72) y = -1.90 + Math.random() * 0.28; // Lower glass base
+      else y = -1.55 + Math.random() * 2.15;                  // Across label surface
+
+      const angle = Math.random() * Math.PI * 2;
+      const r = getOuterRadiusAtY(y) + (y > -1.62 && y < 0.62 ? 0.009 : 0.003);
+      const size = 0.011 + Math.pow(Math.random(), 2.2) * 0.028;
+
+      dummy.position.set(Math.cos(angle) * r, y, Math.sin(angle) * r);
+      dummy.lookAt(Math.cos(angle) * (r + 1), y, Math.sin(angle) * (r + 1));
+      // Flatten slightly against glass & elongate vertically with gravity
+      dummy.scale.set(size, size * (1.15 + Math.random() * 0.45), size * 0.55);
+      dummy.updateMatrix();
+      dropletsMesh.setMatrixAt(i, dummy.matrix);
+    }
+    dropletsMesh.instanceMatrix.needsUpdate = true;
+    bottleGroup.add(dropletsMesh);
+
+    // 4f. 75 Internal Rising Carbonation Micro-Bubbles inside the liquid
+    const BUBBLE_COUNT = 75;
+    const microBubbleMat = new THREE.MeshPhysicalMaterial({
+      color: 0xffffff,
+      transmission: 0.9,
+      roughness: 0.05,
+      ior: 1.05,
+    });
+    const microBubbles = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 8, 8), microBubbleMat, BUBBLE_COUNT);
+    const bubbleData = [];
+    for (let i = 0; i < BUBBLE_COUNT; i++) {
+      bubbleData.push({
+        angle: Math.random() * Math.PI * 2,
+        radialFrac: 0.15 + Math.random() * 0.72,
+        y: -1.7 + Math.random() * 2.95,
+        speed: 0.18 + Math.random() * 0.35,
+        size: 0.012 + Math.random() * 0.022,
+      });
+    }
+    bottleGroup.add(microBubbles);
+
+    // Initial label draw
+    drawLabel(FLAVORS.mango);
+
+    // =========================================================
+    // 5. STUDIO INTERACTIONS & ANIMATION LOOP
+    // =========================================================
+    let autoSpin = true;
+    const targets = {
+      liquid: new THREE.Color(FLAVORS.mango.liquidHex),
+      attenuation: new THREE.Color(FLAVORS.mango.attenuationHex),
+      cap: new THREE.Color(FLAVORS.mango.capHex),
+    };
+
+    function selectFlavor(key) {
+      const f = FLAVORS[key];
+      if (!f) return;
+      targets.liquid.setHex(f.liquidHex);
+      targets.attenuation.setHex(f.attenuationHex);
+      targets.cap.setHex(f.capHex);
+      drawLabel(f);
+
+      document.documentElement.style.setProperty('--accent', f.accent);
+      document.documentElement.style.setProperty('--glow', f.glow);
+      document.getElementById('accent-dot').style.background = f.accent;
+
+      document.querySelectorAll('.flavor-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.flavor === key);
+      });
+    }
+
+    document.querySelectorAll('.flavor-btn').forEach((btn) => {
+      btn.addEventListener('click', () => selectFlavor(btn.dataset.flavor));
+    });
+
+    document.querySelectorAll('.finish-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.finish;
+        document.querySelectorAll('.finish-btn').forEach((b) => b.classList.toggle('active', b === btn));
+
+        if (mode === 'glass') {
+          glassMat.wireframe = false;
+          liquidMat.wireframe = false;
+          glassMat.roughness = 0.08;
+          glassMat.transmission = 0.94;
+        } else if (mode === 'frosted') {
+          glassMat.wireframe = false;
+          liquidMat.wireframe = false;
+          glassMat.roughness = 0.36;
+          glassMat.transmission = 0.82;
+        } else {
+          glassMat.wireframe = true;
+          liquidMat.wireframe = true;
+        }
+        glassMat.needsUpdate = true;
+        liquidMat.needsUpdate = true;
+      });
+    });
+
+    document.getElementById('toggle-spin').addEventListener('click', (e) => {
+      autoSpin = !autoSpin;
+      e.target.classList.toggle('active', autoSpin);
+      e.target.textContent = autoSpin ? 'Spin: ON' : 'Spin: OFF';
+    });
+
+    document.getElementById('toggle-drops').addEventListener('click', (e) => {
+      dropletsMesh.visible = !dropletsMesh.visible;
+      e.target.classList.toggle('active', dropletsMesh.visible);
+      e.target.textContent = dropletsMesh.visible ? 'Droplets: ON' : 'Droplets: OFF';
+    });
+
+    document.getElementById('reset-cam').addEventListener('click', () => {
+      camera.position.set(0, 0.35, 7.6);
+      controls.target.set(0, 0.05, 0);
+      controls.update();
+    });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(0.05, clock.getDelta());
+      const t = clock.getElapsedTime();
+
+      if (autoSpin) {
+        bottleGroup.rotation.y += dt * 0.45;
+      }
+      bottleGroup.position.y = Math.sin(t * 1.3) * 0.05;
+
+      // Smooth color transitions
+      liquidMat.color.lerp(targets.liquid, 0.08);
+      liquidMat.emissive.lerp(targets.liquid, 0.08);
+      liquidMat.attenuationColor.lerp(targets.attenuation, 0.08);
+      capMat.color.lerp(targets.cap, 0.08);
+      rimLight.color.lerp(targets.liquid, 0.08);
+      baseGlowLight.color.lerp(targets.attenuation, 0.08);
+
+      // Animate rising internal carbonation bubbles
+      for (let i = 0; i < BUBBLE_COUNT; i++) {
+        const b = bubbleData[i];
+        b.y += b.speed * dt;
+        if (b.y > 1.28) b.y = -1.72;
+        const maxR = Math.max(0.15, getOuterRadiusAtY(b.y) - 0.12);
+        const r = maxR * b.radialFrac;
+        dummy.position.set(Math.cos(b.angle + t * 0.25) * r, b.y, Math.sin(b.angle + t * 0.25) * r);
+        dummy.rotation.set(0, 0, 0);
+        dummy.scale.setScalar(b.size);
+        dummy.updateMatrix();
+        microBubbles.setMatrixAt(i, dummy.matrix);
+      }
+      microBubbles.instanceMatrix.needsUpdate = true;
+
+      controls.update();
+      renderer.render(scene, camera);
+    }
+
+    animate();
+  </script>
+</body>
+</html>
