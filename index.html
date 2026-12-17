@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JOOZ — Cold-Pressed Hype Hydration</title>
-  <meta name="description" content="JOOZ is modern streetwear-inspired functional hydration. Explore every detail of our 4 signature flavors in interactive 360° 3D." />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2309090B'/%3E%3Ccircle cx='32' cy='32' r='18' fill='%23FF7A00'/%3E%3C/svg%3E" />
+  <title>JOOZI — Sparkling Cans, Powder Jars &amp; Hydration Packets</title>
+  <meta name="description" content="JOOZI blends cold-pressed flavor with daily functional hydration across sparkling aluminum cans, 30-scoop powder jars, and single-serve stick packets." />
+  <link rel="icon" href="assets/joozi-logo.png" type="image/png" />
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -20,12 +20,13 @@
         extend: {
           fontFamily: {
             display: ['Syne', 'sans-serif'],
+            serif: ['Cormorant Garamond', 'serif'],
             sans: ['Space Grotesk', 'sans-serif'],
             mono: ['JetBrains Mono', 'monospace'],
           },
           colors: {
             charcoal: '#09090B',
-            surface: '#121216',
+            gold: '#DFC17B',
           },
         },
       },
@@ -38,13 +39,12 @@
       --accent-2: #FFC400;
       --accent-rgb: 255, 122, 0;
       --accent-2-rgb: 255, 196, 0;
-      --bg-glow-1: rgba(255, 115, 0, 0.25);
-      --bg-glow-2: rgba(255, 196, 0, 0.14);
+      --gold: #DFC17B;
+      --bg-glow-1: rgba(255, 115, 0, 0.24);
+      --bg-glow-2: rgba(223, 193, 123, 0.14);
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     html, body {
       background-color: #09090B;
@@ -54,21 +54,19 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Ambient flavor background that smoothly shifts */
     #ambient-bg {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
       background:
-        radial-gradient(60% 55% at 50% 44%, var(--bg-glow-1) 0%, transparent 70%),
-        radial-gradient(45% 45% at 82% 78%, var(--bg-glow-2) 0%, transparent 72%),
-        radial-gradient(40% 40% at 14% 22%, var(--bg-glow-2) 0%, transparent 65%),
+        radial-gradient(58% 54% at 50% 44%, var(--bg-glow-1) 0%, transparent 70%),
+        radial-gradient(45% 45% at 84% 78%, var(--bg-glow-2) 0%, transparent 72%),
+        radial-gradient(38% 38% at 15% 22%, rgba(223, 193, 123, 0.09) 0%, transparent 65%),
         #09090B;
       transition: background 0.8s ease;
     }
 
-    /* Subtle tactile noise overlay */
     #noise-overlay {
       position: fixed;
       inset: 0;
@@ -78,37 +76,20 @@
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
-    /* Giant Hero Display Title behind 3D bottle */
-    .hero-wordmark {
-      font-family: 'Syne', sans-serif;
-      font-weight: 800;
-      font-size: clamp(5.2rem, 19vw, 17.5rem);
-      line-height: 0.85;
-      letter-spacing: -0.05em;
-      user-select: none;
-      background: linear-gradient(180deg, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0.22) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 24px 60px rgba(0, 0, 0, 0.55));
-    }
-
-    /* Fixed 3D WebGL stage */
     #webgl-stage {
       position: fixed;
       inset: 0;
       z-index: 10;
       pointer-events: none;
     }
-
     #webgl-stage canvas {
       width: 100% !important;
       height: 100% !important;
       display: block;
     }
 
-    /* Glassmorphic panels */
     .glass-card {
-      background: linear-gradient(145deg, rgba(22, 22, 28, 0.74), rgba(12, 12, 16, 0.60));
+      background: linear-gradient(145deg, rgba(22, 22, 28, 0.76), rgba(11, 11, 15, 0.62));
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border: 1px solid rgba(255, 255, 255, 0.09);
@@ -118,7 +99,7 @@
     }
 
     .glass-pill {
-      background: rgba(18, 18, 24, 0.78);
+      background: rgba(16, 16, 22, 0.80);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid rgba(255, 255, 255, 0.1);
@@ -139,7 +120,6 @@
       transform: translateY(0) scale(0.98);
     }
 
-    /* Reveal animations */
     .reveal-card {
       opacity: 0;
       transform: translateY(22px);
@@ -150,18 +130,16 @@
       transform: translateY(0);
     }
 
-    /* Flavor pill active state */
-    .flavor-pill {
-      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    .flavor-pill, .format-pill, .cat-tab {
+      transition: all 0.26s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .flavor-pill.active {
+    .flavor-pill.active, .format-pill.active, .cat-tab.active {
       background: rgba(255, 255, 255, 0.96);
       color: #09090B;
       border-color: transparent;
-      box-shadow: 0 8px 24px rgba(var(--accent-rgb), 0.35);
+      box-shadow: 0 8px 24px rgba(var(--accent-rgb), 0.32);
     }
 
-    /* Vertical Station Telemetry Rail (inspired by mechanical dial/needle readout) */
     .station-dot {
       transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -170,102 +148,58 @@
       transform: scale(1.45);
       box-shadow: 0 0 14px rgba(var(--accent-rgb), 0.85);
     }
-    .station-dot.active .dot-label {
-      color: #FFFFFF;
-      opacity: 1;
-    }
 
-    /* Cart Drawer transitions */
-    #cart-backdrop {
-      transition: opacity 0.3s ease;
-    }
-    #cart-drawer {
-      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .drawer-closed #cart-backdrop {
-      opacity: 0;
-      pointer-events: none;
-    }
-    .drawer-closed #cart-drawer {
-      transform: translateX(100%);
-    }
+    #cart-backdrop { transition: opacity 0.3s ease; }
+    #cart-drawer { transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1); }
+    .drawer-closed #cart-backdrop { opacity: 0; pointer-events: none; }
+    .drawer-closed #cart-drawer { transform: translateX(100%); }
 
-    /* Checkout Modal transitions */
-    #checkout-modal {
-      transition: opacity 0.28s ease;
-    }
-    #checkout-modal.modal-closed {
-      opacity: 0;
-      pointer-events: none;
-    }
-    #checkout-modal.modal-closed .modal-panel {
-      transform: scale(0.95) translateY(12px);
-    }
-    .modal-panel {
-      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    #checkout-modal { transition: opacity 0.28s ease; }
+    #checkout-modal.modal-closed { opacity: 0; pointer-events: none; }
+    #checkout-modal.modal-closed .modal-panel { transform: scale(0.95) translateY(12px); }
+    .modal-panel { transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
 
-    /* Custom scrollbar */
-    ::-webkit-scrollbar {
-      width: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #09090B;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.16);
-      border-radius: 999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: rgba(255, 255, 255, 0.32);
-    }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #09090B; }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.16); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.32); }
 
     @keyframes floatY {
       0%, 100% { transform: translateY(0); }
       50% { transform: translateY(6px); }
     }
-    .animate-float-y {
-      animation: floatY 2s ease-in-out infinite;
-    }
+    .animate-float-y { animation: floatY 2s ease-in-out infinite; }
   </style>
 </head>
 <body class="selection:bg-white selection:text-black">
-  <!-- Ambient Glow & Subtle Film Grain -->
   <div id="ambient-bg" aria-hidden="true"></div>
   <div id="noise-overlay" aria-hidden="true"></div>
-
-  <!-- Fixed 3D Three.js Canvas Layer -->
   <div id="webgl-stage" aria-hidden="true"></div>
-
-  <!-- Confetti Canvas (for order confirmation) -->
   <canvas id="confetti-canvas" class="fixed inset-0 z-[90] pointer-events-none hidden"></canvas>
 
   <!-- Sticky Top Navigation -->
   <header class="fixed top-0 inset-x-0 z-40 px-4 sm:px-8 py-4">
-    <nav class="max-w-7xl mx-auto flex items-center justify-between glass-pill rounded-full px-4 sm:px-6 py-2.5">
-      <a href="#hero" class="flex items-center gap-2.5 group" aria-label="JOOZ Home">
-        <span class="w-2.5 h-2.5 rounded-full transition-colors duration-500" id="nav-accent-dot" style="background-color: var(--accent);"></span>
-        <span class="font-display font-extrabold tracking-tight text-lg sm:text-xl text-white">JOOZ</span>
-        <span class="hidden sm:inline-block font-mono text-[10px] tracking-widest uppercase text-zinc-400 border border-white/10 rounded-full px-2 py-0.5">DROP 01</span>
+    <nav class="max-w-7xl mx-auto flex items-center justify-between glass-pill rounded-full px-4 sm:px-6 py-2">
+      <a href="#hero" class="flex items-center gap-2.5 group" aria-label="JOOZI Home">
+        <img src="assets/joozi-logo.png" alt="JOOZI" class="h-7 sm:h-8 w-auto object-contain drop-shadow-[0_2px_10px_rgba(223,193,123,0.35)]" />
+        <span class="hidden sm:inline-block font-mono text-[10px] tracking-widest uppercase text-amber-200/80 border border-amber-200/20 rounded-full px-2 py-0.5">DROP 01</span>
       </a>
 
       <div class="hidden md:flex items-center gap-6 text-xs font-mono uppercase tracking-widest text-zinc-400">
-        <a href="#stop-cap" class="hover:text-white transition-colors">Anatomy</a>
+        <a href="#stop-crown" class="hover:text-white transition-colors">Anatomy</a>
         <a href="#stop-front" class="hover:text-white transition-colors">Flavors</a>
-        <a href="#stop-ingredients" class="hover:text-white transition-colors">Nutrition</a>
-        <a href="#stop-lineup" class="hover:text-white transition-colors">Shop</a>
-        <a href="bottle.html" class="hover:text-white transition-colors text-white/85">3D Studio ↗</a>
+        <a href="#stop-formats" class="hover:text-white transition-colors">Powder &amp; Packs</a>
+        <a href="#stop-lineup" class="hover:text-white transition-colors">Shop All</a>
+        <a href="bottle.html" class="hover:text-white transition-colors text-amber-200/90">3D Studio ↗</a>
       </div>
 
       <div class="flex items-center gap-3">
-        <!-- Live Inspection Station & Rotation Telemetry Pill -->
-        <div class="hidden sm:flex items-center gap-2 font-mono text-[11px] text-zinc-400 bg-white/5 rounded-full px-3 py-1 border border-white/10" title="3D Bottle Scroll Inspection">
+        <div class="hidden sm:flex items-center gap-2 font-mono text-[11px] text-zinc-400 bg-white/5 rounded-full px-3 py-1 border border-white/10" title="3D Scroll Inspection">
           <span id="hud-view-label" class="text-white font-semibold">HERO</span>
           <span class="text-zinc-600">|</span>
           <span id="hud-angle">000°</span>
         </div>
 
-        <!-- Cart Button -->
         <button id="open-cart-btn" type="button" class="relative flex items-center gap-2 bg-white text-black hover:bg-zinc-200 transition-all rounded-full px-4 py-1.5 text-xs font-mono font-bold uppercase tracking-wider active:scale-95">
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
             <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
@@ -279,34 +213,34 @@
     </nav>
   </header>
 
-  <!-- Right-Side Vertical 6-Part Inspection Telemetry Rail (Desktop) -->
-  <aside aria-label="Bottle inspection stops" class="hidden xl:flex fixed right-6 top-1/2 -translate-y-1/2 z-30 flex-col gap-3.5 glass-pill rounded-full py-4 px-2.5">
+  <!-- Right-Side Vertical 6-Part Inspection Telemetry Rail -->
+  <aside aria-label="Product inspection stops" class="hidden xl:flex fixed right-6 top-1/2 -translate-y-1/2 z-30 flex-col gap-3.5 glass-pill rounded-full py-4 px-2.5">
     <a href="#hero" data-station="0" class="station-dot active group flex items-center justify-end gap-2" title="00 Hero">
-      <span class="dot-label font-mono text-[9px] uppercase tracking-widest text-zinc-400 opacity-0 group-hover:opacity-100 transition-opacity absolute right-10 whitespace-nowrap bg-black/80 px-2 py-0.5 rounded">00 Hero</span>
+      <span class="font-mono text-[9px] uppercase tracking-widest text-zinc-400 opacity-0 group-hover:opacity-100 transition-opacity absolute right-10 whitespace-nowrap bg-black/80 px-2 py-0.5 rounded">00 Hero</span>
       <span class="dot-core w-2 h-2 rounded-full bg-white/30 transition-all"></span>
     </a>
-    <a href="#stop-cap" data-station="1" class="station-dot group flex items-center justify-end gap-2" title="01 Crown Cap">
-      <span class="dot-label font-mono text-[9px] uppercase tracking-widest text-zinc-400 opacity-0 group-hover:opacity-100 transition-opacity absolute right-10 whitespace-nowrap bg-black/80 px-2 py-0.5 rounded">01 Crown Cap</span>
+    <a href="#stop-crown" data-station="1" class="station-dot group flex items-center justify-end gap-2" title="01 Pull-Tab">
+      <span class="font-mono text-[9px] uppercase tracking-widest text-zinc-400 opacity-0 group-hover:opacity-100 transition-opacity absolute right-10 whitespace-nowrap bg-black/80 px-2 py-0.5 rounded">01 Pull-Tab</span>
       <span class="dot-core w-2 h-2 rounded-full bg-white/30 transition-all"></span>
     </a>
     <a href="#stop-front" data-station="2" class="station-dot group flex items-center justify-end gap-2" title="02 Front Drop">
-      <span class="dot-label font-mono text-[9px] uppercase tracking-widest text-zinc-400 opacity-0 group-hover:opacity-100 transition-opacity absolute right-10 whitespace-nowrap bg-black/80 px-2 py-0.5 rounded">02 Front Drop</span>
+      <span class="font-mono text-[9px] uppercase tracking-widest text-zinc-400 opacity-0 group-hover:opacity-100 transition-opacity absolute right-10 whitespace-nowrap bg-black/80 px-2 py-0.5 rounded">02 Front Drop</span>
       <span class="dot-core w-2 h-2 rounded-full bg-white/30 transition-all"></span>
     </a>
     <a href="#stop-macro" data-station="3" class="station-dot group flex items-center justify-end gap-2" title="03 Cold Sweat">
-      <span class="dot-label font-mono text-[9px] uppercase tracking-widest text-zinc-400 opacity-0 group-hover:opacity-100 transition-opacity absolute right-10 whitespace-nowrap bg-black/80 px-2 py-0.5 rounded">03 Cold Sweat</span>
+      <span class="font-mono text-[9px] uppercase tracking-widest text-zinc-400 opacity-0 group-hover:opacity-100 transition-opacity absolute right-10 whitespace-nowrap bg-black/80 px-2 py-0.5 rounded">03 Cold Sweat</span>
       <span class="dot-core w-2 h-2 rounded-full bg-white/30 transition-all"></span>
     </a>
     <a href="#stop-ingredients" data-station="4" class="station-dot group flex items-center justify-end gap-2" title="04 Nutrition">
-      <span class="dot-label font-mono text-[9px] uppercase tracking-widest text-zinc-400 opacity-0 group-hover:opacity-100 transition-opacity absolute right-10 whitespace-nowrap bg-black/80 px-2 py-0.5 rounded">04 Nutrition</span>
+      <span class="font-mono text-[9px] uppercase tracking-widest text-zinc-400 opacity-0 group-hover:opacity-100 transition-opacity absolute right-10 whitespace-nowrap bg-black/80 px-2 py-0.5 rounded">04 Nutrition</span>
       <span class="dot-core w-2 h-2 rounded-full bg-white/30 transition-all"></span>
     </a>
-    <a href="#stop-back" data-station="5" class="station-dot group flex items-center justify-end gap-2" title="05 Back & Punt">
-      <span class="dot-label font-mono text-[9px] uppercase tracking-widest text-zinc-400 opacity-0 group-hover:opacity-100 transition-opacity absolute right-10 whitespace-nowrap bg-black/80 px-2 py-0.5 rounded">05 Back &amp; Punt</span>
+    <a href="#stop-formats" data-station="5" class="station-dot group flex items-center justify-end gap-2" title="05 Powder &amp; Packs">
+      <span class="font-mono text-[9px] uppercase tracking-widest text-zinc-400 opacity-0 group-hover:opacity-100 transition-opacity absolute right-10 whitespace-nowrap bg-black/80 px-2 py-0.5 rounded">05 Powder &amp; Packs</span>
       <span class="dot-core w-2 h-2 rounded-full bg-white/30 transition-all"></span>
     </a>
-    <a href="#stop-lineup" data-station="6" class="station-dot group flex items-center justify-end gap-2" title="06 Full Lineup">
-      <span class="dot-label font-mono text-[9px] uppercase tracking-widest text-zinc-400 opacity-0 group-hover:opacity-100 transition-opacity absolute right-10 whitespace-nowrap bg-black/80 px-2 py-0.5 rounded">06 Full Lineup</span>
+    <a href="#stop-lineup" data-station="6" class="station-dot group flex items-center justify-end gap-2" title="06 Shop All">
+      <span class="font-mono text-[9px] uppercase tracking-widest text-zinc-400 opacity-0 group-hover:opacity-100 transition-opacity absolute right-10 whitespace-nowrap bg-black/80 px-2 py-0.5 rounded">06 Shop All</span>
       <span class="dot-core w-2 h-2 rounded-full bg-white/30 transition-all"></span>
     </a>
   </aside>
@@ -315,23 +249,26 @@
   <main class="relative z-20">
 
     <!-- ========================================================= -->
-    <!-- 00: OPENING HERO — FULL-SCREEN "JOOZ" + 3D BOTTLE         -->
+    <!-- 00: OPENING HERO — GOLD JOOZI LOGO + 3D SODA CAN          -->
     <!-- ========================================================= -->
     <section id="hero" class="relative min-h-screen flex flex-col justify-between pt-24 pb-10 px-4 sm:px-8 overflow-hidden">
-      <div class="absolute inset-x-0 top-[11vh] sm:top-[9.5vh] flex flex-col items-center justify-center pointer-events-none z-0 px-4">
-        <p class="mb-2 font-mono text-[10px] sm:text-xs tracking-[0.35em] uppercase text-zinc-300/90 text-center">
-          COLD-PRESSED • ELECTROLYTE INFUSED • 16 FL OZ
+      <!-- Oversized Brand Logo Backdrop behind the 3D Can -->
+      <div class="absolute inset-x-0 top-[10vh] sm:top-[9vh] flex flex-col items-center justify-center pointer-events-none z-0 px-4">
+        <p class="mb-2 font-mono text-[10px] sm:text-xs tracking-[0.35em] uppercase text-amber-200/80 text-center">
+          SPARKLING CANS • 30-SCOOP POWDER JARS • STICK PACKETS
         </p>
-        <h1 class="hero-wordmark text-center">JOOZ</h1>
+        <h1 class="sr-only">JOOZI</h1>
+        <img src="assets/joozi-logo.png" alt="JOOZI Logo" class="w-[min(86vw,780px)] max-h-[34vh] object-contain opacity-90 drop-shadow-[0_24px_60px_rgba(0,0,0,0.65)]" />
       </div>
 
       <div class="flex-1"></div>
 
       <!-- Bottom Hero Controls -->
-      <div class="relative z-30 max-w-7xl w-full mx-auto flex flex-col md:flex-row items-center md:items-end justify-between gap-6">
+      <div class="relative z-30 max-w-7xl w-full mx-auto flex flex-col lg:flex-row items-center lg:items-end justify-between gap-5">
+        <!-- Active Flavor Card -->
         <div class="glass-card rounded-2xl p-4 sm:p-5 max-w-sm w-full">
           <div class="flex items-center justify-between mb-2">
-            <span class="font-mono text-[10px] uppercase tracking-widest text-zinc-400">Active Drop</span>
+            <span id="hero-format-label" class="font-mono text-[10px] uppercase tracking-widest text-amber-200/85">12 FL OZ SPARKLING CAN</span>
             <span id="hero-flavor-code" class="font-mono text-[10px] uppercase tracking-widest px-2 py-0.5 rounded-full bg-white/10 text-white">FLV-01</span>
           </div>
           <div class="flex items-center justify-between gap-4">
@@ -345,28 +282,35 @@
           </div>
         </div>
 
-        <!-- Quick Flavor Dots & Scroll Cue -->
-        <div class="flex flex-col items-center gap-3">
-          <div class="flex items-center gap-2 glass-pill rounded-full p-1.5" role="group" aria-label="Quick flavor selector">
-            <button data-flavor="mango" class="hero-dot w-7 h-7 rounded-full border-2 border-white transition-transform hover:scale-110" style="background: linear-gradient(135deg, #FF6B00, #FFB800);" title="Mango Surge" aria-label="Select Mango Surge"></button>
-            <button data-flavor="berry" class="hero-dot w-7 h-7 rounded-full border-2 border-transparent opacity-70 hover:opacity-100 transition-transform hover:scale-110" style="background: linear-gradient(135deg, #7C3AED, #38BDF8);" title="Berry Glitch" aria-label="Select Berry Glitch"></button>
-            <button data-flavor="citrus" class="hero-dot w-7 h-7 rounded-full border-2 border-transparent opacity-70 hover:opacity-100 transition-transform hover:scale-110" style="background: linear-gradient(135deg, #A3E635, #14B8A6);" title="Citrus Voltage" aria-label="Select Citrus Voltage"></button>
-            <button data-flavor="strawberry" class="hero-dot w-7 h-7 rounded-full border-2 border-transparent opacity-70 hover:opacity-100 transition-transform hover:scale-110" style="background: linear-gradient(135deg, #F43F5E, #FB7185);" title="Strawberry Drip" aria-label="Select Strawberry Drip"></button>
+        <!-- Center Format Switcher (Can / Powder Jar / Stick Packet) -->
+        <div class="flex flex-col items-center gap-2.5">
+          <div class="flex items-center gap-1.5 glass-pill rounded-full p-1.5" role="group" aria-label="Switch 3D product format">
+            <button type="button" data-format="can" class="format-pill active rounded-full px-3.5 py-1.5 text-[11px] font-mono font-bold uppercase tracking-wider">Soda Can</button>
+            <button type="button" data-format="jar" class="format-pill rounded-full px-3.5 py-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-zinc-300 hover:text-white">Powder Jar</button>
+            <button type="button" data-format="packet" class="format-pill rounded-full px-3.5 py-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-zinc-300 hover:text-white">Stick Packet</button>
           </div>
-          <a href="#stop-cap" class="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-400 hover:text-white transition-colors">
+          <a href="#stop-crown" class="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-400 hover:text-white transition-colors">
             <span>Scroll to inspect 6 parts</span>
             <svg class="w-3.5 h-3.5 animate-float-y" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M12 5v14M5 12l7 7 7-7"/>
             </svg>
           </a>
         </div>
+
+        <!-- Quick Flavor Dots -->
+        <div class="flex items-center gap-2 glass-pill rounded-full p-1.5" role="group" aria-label="Quick flavor selector">
+          <button data-flavor="mango" class="hero-dot w-7 h-7 rounded-full border-2 border-white transition-transform hover:scale-110" style="background: linear-gradient(135deg, #FF6B00, #FFB800);" title="Mango Surge" aria-label="Select Mango Surge"></button>
+          <button data-flavor="berry" class="hero-dot w-7 h-7 rounded-full border-2 border-transparent opacity-70 hover:opacity-100 transition-transform hover:scale-110" style="background: linear-gradient(135deg, #7C3AED, #38BDF8);" title="Berry Glitch" aria-label="Select Berry Glitch"></button>
+          <button data-flavor="citrus" class="hero-dot w-7 h-7 rounded-full border-2 border-transparent opacity-70 hover:opacity-100 transition-transform hover:scale-110" style="background: linear-gradient(135deg, #A3E635, #14B8A6);" title="Citrus Voltage" aria-label="Select Citrus Voltage"></button>
+          <button data-flavor="strawberry" class="hero-dot w-7 h-7 rounded-full border-2 border-transparent opacity-70 hover:opacity-100 transition-transform hover:scale-110" style="background: linear-gradient(135deg, #F43F5E, #FB7185);" title="Strawberry Drip" aria-label="Select Strawberry Drip"></button>
+        </div>
       </div>
     </section>
 
     <!-- ========================================================= -->
-    <!-- 01: CROWN CAP & TAMPER SEAL (ZOOMED UPPER NECK VIEW)      -->
+    <!-- 01: PULL-TAB & DOUBLE-SEAM CROWN (ZOOMED UPPER CAN VIEW)  -->
     <!-- ========================================================= -->
-    <section id="stop-cap" class="relative min-h-screen flex items-center py-20 px-4 sm:px-8">
+    <section id="stop-crown" class="relative min-h-screen flex items-center py-20 px-4 sm:px-8">
       <div class="max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div class="hidden lg:block lg:col-span-6"></div>
 
@@ -374,32 +318,32 @@
           <div class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.25em] text-zinc-400">
             <span>01 / THE CROWN</span>
             <span class="w-8 h-px bg-white/20"></span>
-            <span class="text-white">CNC-KNURLED CAP</span>
+            <span class="text-amber-200">RIVETED PULL-TAB</span>
           </div>
 
           <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-white leading-[1.02]">
-            Precision Anodized Seal.<br/>Snap-Cold Freshness.
+            Crisp Aluminum Crack.<br/>Cold-Locked Carbonation.
           </h2>
 
           <p class="text-zinc-300 text-base sm:text-lg max-w-xl leading-relaxed">
-            Every JOOZ bottle is capped with a color-matched knurled aluminum crown, embossed <span class="font-display font-bold text-white">J</span> crest, and nitrogen-flushed tamper ring to lock in cold-pressed aromatics until the first twist.
+            Sleek 12 fl oz brushed-aluminum vessels sealed with a precision double-seam lip and high-tension pull-tab—keeping every pour razor-sharp, chilled, and micro-carbonated until the moment you crack it open.
           </p>
 
           <div class="grid grid-cols-3 gap-3 pt-1">
             <div class="glass-card rounded-2xl p-4">
-              <span class="block font-mono text-[10px] uppercase tracking-widest text-zinc-400">Grip</span>
-              <span class="mt-1 block font-display font-bold text-lg text-white">72-Ridge</span>
-              <span class="text-[11px] text-zinc-500">Micro-knurling</span>
-            </div>
-            <div class="glass-card rounded-2xl p-4">
-              <span class="block font-mono text-[10px] uppercase tracking-widest text-zinc-400">Collar</span>
-              <span class="mt-1 block font-display font-bold text-lg text-white">Chrome</span>
-              <span class="text-[11px] text-zinc-500">Tamper-evident</span>
+              <span class="block font-mono text-[10px] uppercase tracking-widest text-zinc-400">Vessel</span>
+              <span class="mt-1 block font-display font-bold text-lg text-white">12 fl oz</span>
+              <span class="text-[11px] text-zinc-500">Sleek aluminum</span>
             </div>
             <div class="glass-card rounded-2xl p-4">
               <span class="block font-mono text-[10px] uppercase tracking-widest text-zinc-400">Seal</span>
-              <span class="mt-1 block font-display font-bold text-lg text-white">Cold-Fill</span>
-              <span class="text-[11px] text-zinc-500">38°F pressurized</span>
+              <span class="mt-1 block font-display font-bold text-lg text-white">38°F Fill</span>
+              <span class="text-[11px] text-zinc-500">Micro-sparkling</span>
+            </div>
+            <div class="glass-card rounded-2xl p-4">
+              <span class="block font-mono text-[10px] uppercase tracking-widest text-zinc-400">Recycle</span>
+              <span class="mt-1 block font-display font-bold text-lg text-white">100%</span>
+              <span class="text-[11px] text-zinc-500">Infinitely pure</span>
             </div>
           </div>
         </div>
@@ -411,7 +355,6 @@
     <!-- ========================================================= -->
     <section id="stop-front" class="relative min-h-screen flex items-center py-20 px-4 sm:px-8">
       <div class="max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <!-- Left column: Drink info -->
         <div class="lg:col-span-5 space-y-5 reveal-card">
           <div class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.25em] text-zinc-400">
             <span>02 / FRONT DROP</span>
@@ -428,7 +371,6 @@
             </p>
           </div>
 
-          <!-- Flavor Notes -->
           <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-3">
             <div class="flex items-center justify-between">
               <span class="font-mono text-[11px] uppercase tracking-widest text-zinc-400">Tasting Notes</span>
@@ -437,21 +379,20 @@
             <div id="stop1-notes" class="flex flex-wrap gap-2"></div>
           </div>
 
-          <!-- Select Flavor Pill Bar -->
           <div class="space-y-2.5">
             <span class="block font-mono text-[11px] uppercase tracking-widest text-zinc-400">Select Flavor</span>
-            <div id="flavor-pill-bar" class="flex flex-wrap gap-2" role="tablist" aria-label="Select JOOZ Flavor"></div>
+            <div id="flavor-pill-bar" class="flex flex-wrap gap-2" role="tablist" aria-label="Select JOOZI Flavor"></div>
           </div>
 
           <div class="flex flex-wrap items-center gap-3 pt-1">
             <button id="stop1-quick-add" type="button" class="accent-btn rounded-full px-6 py-3 text-xs sm:text-sm font-mono font-bold uppercase tracking-wider flex items-center gap-2">
-              <span>Add 4-Pack — $14.99</span>
+              <span>Add 4-Pack Cans — $12.99</span>
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                 <path d="M12 5v14M5 12h14"/>
               </svg>
             </button>
             <a href="#stop-macro" class="glass-pill rounded-full px-5 py-3 text-xs font-mono uppercase tracking-wider text-zinc-300 hover:text-white transition-colors">
-              Liquid Macro ↓
+              Sweat Macro ↓
             </a>
           </div>
         </div>
@@ -461,7 +402,7 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- 03: CONDENSATION & LIQUID MACRO CLOSE-UP                  -->
+    <!-- 03: ICE-COLD SWEAT & CONDENSATION MACRO                   -->
     <!-- ========================================================= -->
     <section id="stop-macro" class="relative min-h-screen flex items-center py-20 px-4 sm:px-8">
       <div class="max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -471,32 +412,32 @@
           <div class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.25em] text-zinc-400">
             <span>03 / ICE-COLD SWEAT</span>
             <span class="w-8 h-px bg-white/20"></span>
-            <span class="text-white">MACRO OPTICS</span>
+            <span class="text-white">SATIN FOIL FINISH</span>
           </div>
 
           <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-white leading-[1.02]">
-            Real Fruit Refraction.<br/>Serve At 36°F.
+            Chilled To The Core.<br/>Serve At 36°F.
           </h2>
 
           <p class="text-zinc-300 text-base sm:text-lg max-w-xl leading-relaxed">
-            Poured into heavy-wall optical flint glass so the natural color of cold-pressed <span id="macro-flavor-name" class="text-white font-semibold">Mango Surge</span> glows under light—no synthetic dyes, with live micro-effervescence and crisp chilled sweat.
+            Every can wears a tactile satin-metallic wrap stamped with our champagne-gold <span class="text-amber-200 font-semibold">JOOZI</span> crest—engineered to bead with ice-cold condensation straight out of the fridge.
           </p>
 
-          <div class="glass-card rounded-2xl p-5 grid grid-cols-2 sm:grid-cols-3 gap-4">
+          <div class="glass-card rounded-2xl p-5 grid grid-cols-3 gap-4">
             <div>
-              <span class="font-mono text-[10px] uppercase tracking-widest text-zinc-400">Optics</span>
-              <p class="mt-1 font-display font-bold text-xl text-white">1.52 IOR</p>
-              <p class="text-[11px] text-zinc-500">Flint glass wall</p>
+              <span class="font-mono text-[10px] uppercase tracking-widest text-zinc-400">Finish</span>
+              <p class="mt-1 font-display font-bold text-xl text-white">Satin Foil</p>
+              <p class="text-[11px] text-zinc-500">Gold crest stamp</p>
             </div>
             <div>
               <span class="font-mono text-[10px] uppercase tracking-widest text-zinc-400">Serve Temp</span>
               <p class="mt-1 font-display font-bold text-xl text-white">36°F</p>
               <p class="text-[11px] text-zinc-500">Ice-bath chilled</p>
             </div>
-            <div class="col-span-2 sm:col-span-1">
-              <span class="font-mono text-[10px] uppercase tracking-widest text-zinc-400">Color</span>
+            <div>
+              <span class="font-mono text-[10px] uppercase tracking-widest text-zinc-400">Formula</span>
               <p class="mt-1 font-display font-bold text-xl text-white">100% Real</p>
-              <p class="text-[11px] text-zinc-500">Zero FD&amp;C dyes</p>
+              <p class="text-[11px] text-zinc-500">Zero synthetic dyes</p>
             </div>
           </div>
         </div>
@@ -522,7 +463,6 @@
             </h2>
           </div>
 
-          <!-- Stats Row -->
           <div class="grid grid-cols-3 gap-3 reveal-card" style="transition-delay: 80ms;">
             <div class="glass-card rounded-2xl p-3.5 sm:p-4">
               <span class="block font-mono text-[10px] uppercase tracking-widest text-zinc-400">Calories</span>
@@ -530,7 +470,7 @@
                 <span id="stat-calories" class="font-display font-extrabold text-2xl sm:text-3xl text-white">45</span>
                 <span class="font-mono text-xs text-zinc-400">cal</span>
               </div>
-              <span class="mt-0.5 block text-[11px] text-zinc-500">Per 16 fl oz</span>
+              <span class="mt-0.5 block text-[11px] text-zinc-500">Per serving</span>
             </div>
 
             <div class="glass-card rounded-2xl p-3.5 sm:p-4">
@@ -551,20 +491,17 @@
             </div>
           </div>
 
-          <!-- Clean Ingredients Card -->
           <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-3 reveal-card" style="transition-delay: 160ms;">
             <div class="flex items-center justify-between border-b border-white/10 pb-3">
               <div>
                 <h3 class="font-display font-bold text-lg text-white">Inside <span id="ing-flavor-title">Mango Surge</span></h3>
-                <p class="text-xs text-zinc-400">Cold-filtered, non-GMO, vegan &amp; gluten-free.</p>
+                <p class="text-xs text-zinc-400">Same clinical-clean blend in cans, powder jars &amp; packets.</p>
               </div>
               <span id="stat-boost-badge" class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/10 text-white">120% VIT C</span>
             </div>
-
             <ul id="ingredients-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></ul>
           </div>
 
-          <!-- Hydration Bar Meter -->
           <div class="glass-card rounded-2xl p-4 reveal-card" style="transition-delay: 240ms;">
             <div class="flex items-center justify-between text-xs font-mono mb-2">
               <span class="uppercase tracking-widest text-zinc-400">Electrolyte Absorption Index</span>
@@ -579,82 +516,96 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- 05: BACK STAMP, BARCODE & HEAVY GLASS PUNT                -->
+    <!-- 05: BEYOND THE CAN — EVOIR-STYLE POWDER JARS & PACKETS    -->
     <!-- ========================================================= -->
-    <section id="stop-back" class="relative min-h-screen flex items-center py-20 px-4 sm:px-8">
+    <section id="stop-formats" class="relative min-h-screen flex items-center py-20 px-4 sm:px-8">
       <div class="max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-5 space-y-5 reveal-card">
+        <div class="lg:col-span-6 space-y-5 reveal-card">
           <div class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.25em] text-zinc-400">
-            <span>05 / BACK &amp; BASE PUNT</span>
+            <span>05 / DAILY STACK FORMATS</span>
             <span class="w-8 h-px bg-white/20"></span>
-            <span class="text-white">BATCH #2026-JZ</span>
+            <span class="text-amber-200">CANS • JARS • PACKETS</span>
           </div>
 
           <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-white leading-[1.02]">
-            Weighted Glass Punt.<br/>100% Recyclable.
+            Crack A Can.<br/>Scoop A Jar. Rip A Pack.
           </h2>
 
           <p class="text-zinc-300 text-base sm:text-lg leading-relaxed">
-            Flipped 235° to inspect the batch manifesto, scannable drop SKU, and our signature domed glass punt—engineered for balanced hand-weight and crisp bottom-lit refraction.
+            Take the JOOZI ritual everywhere. Click any vessel below to swap the live 3D model between our chilled sparkling can, matte 30-scoop counter jar, and single-serve travel stick packets.
           </p>
 
-          <div class="glass-card rounded-2xl p-5 space-y-3 font-mono text-xs">
-            <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
-              <span class="text-zinc-400">ACTIVE SKU</span>
-              <span id="back-sku-readout" class="text-white font-bold">8 49201 00104 7</span>
-            </div>
-            <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
-              <span class="text-zinc-400">VESSEL</span>
-              <span class="text-white">16 FL OZ (473mL) RECYCLED GLASS</span>
-            </div>
-            <div class="flex items-center justify-between">
-              <span class="text-zinc-400">SOCIAL</span>
-              <span class="text-white">@DRINKJOOZ • JOOZ.CO</span>
-            </div>
+          <!-- Interactive 3D Vessel Selector Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <button type="button" data-format="can" class="format-card glass-card rounded-2xl p-4 text-left transition-all hover:border-white/30">
+              <span class="font-mono text-[10px] uppercase tracking-widest text-amber-200">Ready-To-Drink</span>
+              <h3 class="mt-1 font-display font-bold text-base text-white">Sparkling Can</h3>
+              <p class="mt-1 text-xs text-zinc-400">12 fl oz chilled aluminum can. Instant crack.</p>
+            </button>
+
+            <button type="button" data-format="jar" class="format-card glass-card rounded-2xl p-4 text-left transition-all hover:border-white/30">
+              <span class="font-mono text-[10px] uppercase tracking-widest text-amber-200">30 Scoops</span>
+              <h3 class="mt-1 font-display font-bold text-base text-white">Powder Jar</h3>
+              <p class="mt-1 text-xs text-zinc-400">Matte apothecary tub with gold collar &amp; scoop.</p>
+            </button>
+
+            <button type="button" data-format="packet" class="format-card glass-card rounded-2xl p-4 text-left transition-all hover:border-white/30">
+              <span class="font-mono text-[10px] uppercase tracking-widest text-amber-200">On-The-Go</span>
+              <h3 class="mt-1 font-display font-bold text-base text-white">Stick Packets</h3>
+              <p class="mt-1 text-xs text-zinc-400">Single-serve foil sachets. Tear, pour, shake.</p>
+            </button>
+          </div>
+
+          <div class="glass-card rounded-2xl p-4 flex items-center justify-between font-mono text-xs">
+            <span class="text-zinc-400">BACK BARCODE SKU</span>
+            <span id="back-sku-readout" class="text-white font-bold">8 49201 00104 7</span>
           </div>
         </div>
 
-        <div class="hidden lg:block lg:col-span-7"></div>
+        <div class="hidden lg:block lg:col-span-6"></div>
       </div>
     </section>
 
     <!-- ========================================================= -->
-    <!-- 06: FULL 360° LINEUP PRODUCT GRID                         -->
+    <!-- 06: FULL SHOP — CANS, POWDER JARS & STICK PACKETS         -->
     <!-- ========================================================= -->
     <section id="stop-lineup" class="relative min-h-screen pt-24 pb-28 px-4 sm:px-8">
       <div class="max-w-7xl w-full mx-auto">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal-card">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal-card">
           <div>
             <div class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.25em] text-zinc-400">
-              <span>06 / 360° COMPLETE &amp; FULL DROP</span>
+              <span>06 / FULL JOOZI APOTHECARY</span>
               <span class="w-8 h-px bg-white/20"></span>
-              <span class="text-white">ALL 4 FLAVORS</span>
+              <span class="text-amber-200">CANS • JARS • PACKETS</span>
             </div>
             <h2 class="mt-2 font-display font-extrabold text-4xl sm:text-6xl tracking-tight text-white leading-[0.95]">
-              Stock The Fridge.
+              Build Your Daily Stack.
             </h2>
             <p class="mt-3 text-zinc-400 max-w-xl text-sm sm:text-base">
-              Choose your pack size across all four JOOZ drops. Click any flavor card to spin it live on the 3D bottle behind the lineup.
+              Shop ready-to-drink sparkling cans, 30-scoop matte powder jars, and single-serve hydration packets. Click any product visual to preview it live in 3D.
             </p>
           </div>
 
-          <div class="glass-pill rounded-2xl px-4 py-3 flex items-center gap-3 self-start md:self-auto">
-            <span class="w-2 h-2 rounded-full" style="background-color: var(--accent);"></span>
-            <span class="font-mono text-xs text-zinc-300">FREE EXPRESS SHIPPING ON ORDERS $35+</span>
+          <!-- Category Filter Tabs -->
+          <div class="flex flex-wrap items-center gap-2 glass-pill rounded-2xl p-1.5 self-start lg:self-auto" role="tablist" aria-label="Product category filter">
+            <button type="button" data-cat="all" class="cat-tab active rounded-xl px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider">All Drops</button>
+            <button type="button" data-cat="can" class="cat-tab rounded-xl px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider text-zinc-300 hover:text-white">Sparkling Cans</button>
+            <button type="button" data-cat="jar" class="cat-tab rounded-xl px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider text-zinc-300 hover:text-white">Powder Jars</button>
+            <button type="button" data-cat="packet" class="cat-tab rounded-xl px-4 py-2 text-xs font-mono font-bold uppercase tracking-wider text-zinc-300 hover:text-white">Stick Packets</button>
           </div>
         </div>
 
-        <!-- 4-Drink Product Grid -->
+        <!-- Product Grid -->
         <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5"></div>
 
         <!-- Footer -->
         <footer class="mt-24 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-zinc-500">
           <div class="flex items-center gap-3">
-            <span class="font-display font-extrabold text-white text-base">JOOZ</span>
-            <span>© 2026 JOOZ BEVERAGE CO.</span>
+            <img src="assets/joozi-logo.png" alt="JOOZI" class="h-6 w-auto object-contain" />
+            <span>© 2026 JOOZI HYDRATION CO.</span>
           </div>
           <div class="flex items-center gap-6">
-            <a href="bottle.html" class="text-zinc-300 hover:text-white transition-colors">OPEN 3D STUDIO ↗</a>
+            <a href="bottle.html" class="text-amber-200/90 hover:text-white transition-colors">OPEN 3D STUDIO ↗</a>
             <a href="#hero" class="text-zinc-300 hover:text-white transition-colors">BACK TO TOP ↑</a>
           </div>
         </footer>
@@ -683,7 +634,7 @@
 
       <div class="px-6 py-3 bg-white/[0.03] border-b border-white/5">
         <div class="flex items-center justify-between text-[11px] font-mono mb-1.5">
-          <span id="shipping-msg" class="text-zinc-300">Add $35.00 for Free Express Shipping</span>
+          <span id="shipping-msg" class="text-zinc-300">Add $45.00 for Free Express Shipping</span>
           <span id="shipping-pct" class="text-zinc-500">0%</span>
         </div>
         <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
@@ -759,7 +710,7 @@
               </div>
               <div>
                 <label for="ship-email" class="block text-xs text-zinc-400 mb-1">Email</label>
-                <input id="ship-email" type="email" required value="alex@jooz.demo" placeholder="you@example.com" class="w-full rounded-xl bg-white/5 border border-white/10 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-white/40" />
+                <input id="ship-email" type="email" required value="alex@joozi.demo" placeholder="you@example.com" class="w-full rounded-xl bg-white/5 border border-white/10 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-white/40" />
               </div>
             </div>
             <div>
@@ -808,7 +759,7 @@
           </span>
           <h3 class="font-display font-extrabold text-3xl text-white">Drop Secured!</h3>
           <p class="text-sm text-zinc-400 max-w-sm mx-auto">
-            Your simulated JOOZ shipment is locked in. No real payment was processed.
+            Your simulated JOOZI shipment is locked in. No real payment was processed.
           </p>
         </div>
 
@@ -836,20 +787,20 @@
     </div>
   </div>
 
-  <!-- Toast Notification -->
+  <!-- Toast -->
   <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[80] glass-pill rounded-full px-5 py-2.5 text-xs font-mono text-white shadow-2xl opacity-0 translate-y-4 pointer-events-none transition-all duration-300 flex items-center gap-2.5">
-    <span id="toast-dot" class="w-2 h-2 rounded-full" style="background-color: var(--accent);"></span>
+    <span class="w-2 h-2 rounded-full" style="background-color: var(--accent);"></span>
     <span id="toast-text">Added to bag</span>
   </div>
 
   <!-- ========================================================= -->
-  <!-- THREE.JS REALISTIC BOTTLE + 6-PART SCROLL TOUR            -->
+  <!-- THREE.JS 3D SODA CAN + POWDER JAR + STICK PACKET ENGINE   -->
   <!-- ========================================================= -->
   <script type="module">
     import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 
     // =========================================================
-    // 1. FLAVOR & PRODUCT DATA
+    // 1. FLAVORS & MULTI-FORMAT PRODUCT CATALOG (CANS / JARS / PACKETS)
     // =========================================================
     const FLAVORS = {
       mango: {
@@ -881,11 +832,10 @@
           accent2: '#FFC400',
           accentRgb: '255, 122, 0',
           accent2Rgb: '255, 196, 0',
-          glow1: 'rgba(255, 115, 0, 0.25)',
-          glow2: 'rgba(255, 196, 0, 0.14)',
-          liquidHex: 0xff7b00,
+          glow1: 'rgba(255, 115, 0, 0.24)',
+          glow2: 'rgba(223, 193, 123, 0.14)',
+          tintHex: 0xff7b00,
           attenuationHex: 0xff4500,
-          capHex: 0xff8c1a,
           particleHex: 0xffd166,
           labelBg1: '#14110E',
           labelBg2: '#FF6B00',
@@ -920,11 +870,10 @@
           accent2: '#38BDF8',
           accentRgb: '139, 92, 246',
           accent2Rgb: '56, 189, 248',
-          glow1: 'rgba(124, 58, 237, 0.26)',
-          glow2: 'rgba(56, 189, 248, 0.15)',
-          liquidHex: 0x6d28d9,
+          glow1: 'rgba(124, 58, 237, 0.25)',
+          glow2: 'rgba(56, 189, 248, 0.14)',
+          tintHex: 0x6d28d9,
           attenuationHex: 0x3b82f6,
-          capHex: 0x7c3aed,
           particleHex: 0x7dd3fc,
           labelBg1: '#110E1A',
           labelBg2: '#6D28D9',
@@ -959,11 +908,10 @@
           accent2: '#14B8A6',
           accentRgb: '163, 230, 53',
           accent2Rgb: '20, 184, 166',
-          glow1: 'rgba(163, 230, 53, 0.22)',
-          glow2: 'rgba(20, 184, 166, 0.16)',
-          liquidHex: 0x84cc16,
+          glow1: 'rgba(163, 230, 53, 0.21)',
+          glow2: 'rgba(20, 184, 166, 0.15)',
+          tintHex: 0x84cc16,
           attenuationHex: 0x0d9488,
-          capHex: 0x84cc16,
           particleHex: 0xbef264,
           labelBg1: '#0D1512',
           labelBg2: '#15803D',
@@ -998,11 +946,10 @@
           accent2: '#FB7185',
           accentRgb: '244, 63, 94',
           accent2Rgb: '251, 113, 133',
-          glow1: 'rgba(244, 63, 94, 0.25)',
-          glow2: 'rgba(251, 113, 133, 0.15)',
-          liquidHex: 0xe11d48,
+          glow1: 'rgba(244, 63, 94, 0.24)',
+          glow2: 'rgba(251, 113, 133, 0.14)',
+          tintHex: 0xe11d48,
           attenuationHex: 0xfb7185,
-          capHex: 0xf43f5e,
           particleHex: 0xfda4af,
           labelBg1: '#180D12',
           labelBg2: '#E11D48',
@@ -1010,32 +957,81 @@
       },
     };
 
-    const PACK_SIZES = [
-      { id: 'single', label: 'Single', fullLabel: 'Single Bottle (16 oz)', price: 3.99 },
-      { id: '4pack', label: '4-Pack', fullLabel: '4-Pack Drop', price: 14.99 },
-      { id: '12pack', label: '12-Pack', fullLabel: '12-Pack Case', price: 39.99, badge: 'SAVE 16%' },
-    ];
-
-    const FLAVOR_KEYS = ['mango', 'berry', 'citrus', 'strawberry'];
-    let activeFlavorKey = 'mango';
-
-    const cardPackSelection = {
-      mango: '4pack',
-      berry: '4pack',
-      citrus: '4pack',
-      strawberry: '4pack',
+    const FORMAT_META = {
+      can: {
+        id: 'can',
+        heroLabel: '12 FL OZ SPARKLING CAN',
+        shortTitle: 'Sparkling Can',
+        options: [
+          { id: 'single', label: 'Single', fullLabel: 'Single Can (12 oz)', price: 3.49 },
+          { id: '4pack', label: '4-Pack', fullLabel: '4-Pack Cans', price: 12.99 },
+          { id: '12pack', label: '12-Pack', fullLabel: '12-Pack Case', price: 34.99 },
+        ],
+      },
+      jar: {
+        id: 'jar',
+        heroLabel: '30-SCOOP POWDER JAR',
+        shortTitle: 'Powder Jar',
+        options: [
+          { id: '1jar', label: '1 Jar', fullLabel: '30-Scoop Powder Jar', price: 36.00 },
+          { id: '2jar', label: '2-Jar Duo', fullLabel: '60-Scoop Duo Bundle', price: 64.00 },
+          { id: '3jar', label: '3-Stack', fullLabel: '90-Scoop Daily Stack', price: 89.00 },
+        ],
+      },
+      packet: {
+        id: 'packet',
+        heroLabel: 'SINGLE-SERVE STICK PACKETS',
+        shortTitle: 'Stick Packets',
+        options: [
+          { id: '16pk', label: '16 Packs', fullLabel: '16 Stick Packets Box', price: 22.00 },
+          { id: '30pk', label: '30 Packs', fullLabel: '30 Stick Packets Box', price: 38.00 },
+          { id: '60pk', label: '60 Packs', fullLabel: '60 Stick Travel Case', price: 68.00 },
+        ],
+      },
     };
 
+    const FLAVOR_KEYS = ['mango', 'berry', 'citrus', 'strawberry'];
+    const FORMAT_KEYS = ['can', 'jar', 'packet'];
+
+    // Build full 12-SKU catalog (4 flavors × 3 formats)
+    const CATALOG = [];
+    for (const fmt of FORMAT_KEYS) {
+      for (const flv of FLAVOR_KEYS) {
+        CATALOG.push({
+          skuId: `${fmt}:${flv}`,
+          format: fmt,
+          flavorId: flv,
+          defaultOption: FORMAT_META[fmt].options[1]?.id || FORMAT_META[fmt].options[0].id,
+        });
+      }
+    }
+
+    const cardSelection = {};
+    CATALOG.forEach((p) => { cardSelection[p.skuId] = p.defaultOption; });
+
+    let activeFlavorKey = 'mango';
+    let activeFormat = 'can';
+    let activeCategory = 'all';
     let cart = [];
 
+    // Preload the exact uploaded champagne-gold JOOZI logo for canvas textures
+    const logoImg = new Image();
+    logoImg.crossOrigin = 'anonymous';
+    let logoLoaded = false;
+    logoImg.onload = () => {
+      logoLoaded = true;
+      redrawAllTextures(FLAVORS[activeFlavorKey]);
+    };
+    logoImg.src = 'assets/joozi-logo.png';
+
     // =========================================================
-    // 2. THREE.JS COMMERCIAL STUDIO & HYPER-REALISTIC BOTTLE
+    // 2. THREE.JS COMMERCIAL STUDIO + 3 VESSELS (CAN, JAR, PACKET)
     // =========================================================
     const stageEl = document.getElementById('webgl-stage');
     const scene = new THREE.Scene();
 
     const camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.1, 100);
-    camera.position.set(0, 0.15, 8.2);
+    camera.position.set(0, 0.15, 7.8);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
     renderer.setSize(window.innerWidth, window.innerHeight);
@@ -1045,11 +1041,10 @@
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     stageEl.appendChild(renderer.domElement);
 
-    // --- High-Contrast Commercial Studio Softbox Environment (PMREM) ---
     function createStudioEnvMap() {
       const pmrem = new THREE.PMREMGenerator(renderer);
       const envScene = new THREE.Scene();
-      envScene.background = new THREE.Color(0x07070a);
+      envScene.background = new THREE.Color(0x08080c);
 
       const addStrip = (w, h, color, pos, rot) => {
         const mesh = new THREE.Mesh(
@@ -1061,11 +1056,10 @@
         envScene.add(mesh);
       };
 
-      // Sharp vertical commercial specular strips (make water droplets & curved glass gleam)
-      addStrip(2.2, 14, 0xffffff, [5.8, 2.2, 5.2], [0, -0.78, 0]);
-      addStrip(1.4, 14, 0xffffff, [-5.6, 2.0, 4.8], [0, 0.78, 0]);
+      addStrip(2.4, 14, 0xffffff, [5.8, 2.2, 5.2], [0, -0.78, 0]);
+      addStrip(1.5, 14, 0xffffff, [-5.6, 2.0, 4.8], [0, 0.78, 0]);
       addStrip(3.2, 13, 0xe0f2fe, [-7.2, 2.5, -4.5], [0, 1.15, 0]);
-      addStrip(3.0, 11, 0xfff1e6, [6.8, -0.5, -5.5], [0, -2.15, 0]);
+      addStrip(3.0, 11, 0xfff1dc, [6.8, -0.5, -5.5], [0, -2.15, 0]);
       addStrip(9.5, 9.5, 0xffffff, [0, 10.0, 1.0], [Math.PI / 2, 0, 0]);
       addStrip(12, 12, 0x121218, [0, -8.5, 0], [-Math.PI / 2, 0, 0]);
 
@@ -1076,18 +1070,17 @@
 
     scene.environment = createStudioEnvMap();
 
-    // --- Three-Point + Specular Pinpoint Studio Lighting ---
-    scene.add(new THREE.HemisphereLight(0xffffff, 0x14141d, 0.55));
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x161620, 0.65));
 
     const keyLight = new THREE.DirectionalLight(0xfffcf5, 2.8);
     keyLight.position.set(5, 6.5, 7.5);
     scene.add(keyLight);
 
-    const dropletSpecLight = new THREE.DirectionalLight(0xffffff, 1.8);
-    dropletSpecLight.position.set(-4.5, 4.5, 6.0);
-    scene.add(dropletSpecLight);
+    const specLight = new THREE.DirectionalLight(0xffffff, 1.8);
+    specLight.position.set(-4.5, 4.5, 6.0);
+    scene.add(specLight);
 
-    const rimLight = new THREE.PointLight(FLAVORS.mango.theme.liquidHex, 9.5, 18);
+    const rimLight = new THREE.PointLight(FLAVORS.mango.theme.tintHex, 9.5, 18);
     rimLight.position.set(-3.2, 2.2, -3.5);
     scene.add(rimLight);
 
@@ -1095,7 +1088,7 @@
     underGlowLight.position.set(1.2, -3.0, 2.2);
     scene.add(underGlowLight);
 
-    // --- High-Contrast Wet Condensation Bump & Roughness Maps ---
+    // --- Procedural Condensation Bump & Roughness Maps ---
     function createCondensationMaps() {
       const size = 1024;
       const bumpCanvas = document.createElement('canvas');
@@ -1108,134 +1101,60 @@
       roughCanvas.height = size;
       const rctx = roughCanvas.getContext('2d');
 
-      // Subtle chilled mist base
       bctx.fillStyle = '#060606';
       bctx.fillRect(0, 0, size, size);
-      rctx.fillStyle = '#424242';
+      rctx.fillStyle = '#404040';
       rctx.fillRect(0, 0, size, size);
 
-      // 6,000 tiny chilled micro-beads
-      for (let i = 0; i < 6000; i++) {
-        const x = Math.random() * size;
-        const y = Math.random() * size;
-        const r = Math.random() * 1.9 + 0.4;
+      for (let i = 0; i < 5500; i++) {
+        const x = Math.random() * size, y = Math.random() * size, r = Math.random() * 1.8 + 0.4;
         bctx.fillStyle = `rgba(220,220,220,${Math.random() * 0.45 + 0.15})`;
         bctx.beginPath();
         bctx.arc(x, y, r, 0, Math.PI * 2);
         bctx.fill();
       }
-
-      // 420 crisp lens-like water beads + gravity drip tracks
-      for (let i = 0; i < 420; i++) {
-        const x = Math.random() * size;
-        const y = Math.random() * size;
-        const rx = Math.random() * 7.5 + 2.4;
-        const ry = rx * (1.05 + Math.random() * 0.55);
-
+      for (let i = 0; i < 380; i++) {
+        const x = Math.random() * size, y = Math.random() * size;
+        const rx = Math.random() * 7 + 2.2, ry = rx * (1.05 + Math.random() * 0.5);
         const grad = bctx.createRadialGradient(x - rx * 0.25, y - ry * 0.25, rx * 0.08, x, y, ry);
         grad.addColorStop(0, 'rgba(255,255,255,1)');
-        grad.addColorStop(0.65, 'rgba(215,215,215,0.75)');
-        grad.addColorStop(0.92, 'rgba(50,50,50,0.4)');
+        grad.addColorStop(0.7, 'rgba(210,210,210,0.7)');
         grad.addColorStop(1, 'rgba(0,0,0,0)');
-
         bctx.fillStyle = grad;
         bctx.beginPath();
         bctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
         bctx.fill();
 
-        // Droplets are mirror-glossy compared to chilled mist
-        rctx.fillStyle = 'rgba(4,4,4,0.92)';
+        rctx.fillStyle = 'rgba(4,4,4,0.9)';
         rctx.beginPath();
         rctx.ellipse(x, y, rx * 0.95, ry * 0.95, 0, 0, Math.PI * 2);
         rctx.fill();
       }
-
-      // Vertical clear-wet drip trails cutting through the chilled mist
-      for (let i = 0; i < 24; i++) {
-        const x = Math.random() * size;
-        const y0 = Math.random() * size * 0.5;
-        const len = 120 + Math.random() * 340;
+      for (let i = 0; i < 20; i++) {
+        const x = Math.random() * size, y0 = Math.random() * size * 0.5, len = 120 + Math.random() * 320;
         rctx.strokeStyle = 'rgba(8,8,8,0.85)';
-        rctx.lineWidth = 3 + Math.random() * 4;
+        rctx.lineWidth = 3 + Math.random() * 3.5;
         rctx.lineCap = 'round';
         rctx.beginPath();
         rctx.moveTo(x, y0);
-        rctx.bezierCurveTo(x + (Math.random() - 0.5) * 16, y0 + len * 0.33, x + (Math.random() - 0.5) * 16, y0 + len * 0.66, x + (Math.random() - 0.5) * 10, y0 + len);
+        rctx.bezierCurveTo(x + (Math.random() - 0.5) * 14, y0 + len * 0.35, x + (Math.random() - 0.5) * 14, y0 + len * 0.7, x + (Math.random() - 0.5) * 10, y0 + len);
         rctx.stroke();
       }
 
       const bumpTex = new THREE.CanvasTexture(bumpCanvas);
       bumpTex.wrapS = bumpTex.wrapT = THREE.RepeatWrapping;
       bumpTex.repeat.set(2, 2);
-
       const roughTex = new THREE.CanvasTexture(roughCanvas);
       roughTex.wrapS = roughTex.wrapT = THREE.RepeatWrapping;
       roughTex.repeat.set(2, 2);
-
       return { bumpTex, roughTex };
     }
-
     const { bumpTex: condensationBump, roughTex: condensationRough } = createCondensationMaps();
 
-    // --- Knurled Metallic Cap Bump Map & Embossed 'J' Top Texture ---
-    function createCapKnurlMap() {
-      const c = document.createElement('canvas');
-      c.width = 512;
-      c.height = 128;
-      const ctx = c.getContext('2d');
-      ctx.fillStyle = '#000';
-      ctx.fillRect(0, 0, 512, 128);
-      const ridges = 72;
-      const step = 512 / ridges;
-      for (let i = 0; i < ridges; i++) {
-        const g = ctx.createLinearGradient(i * step, 0, (i + 1) * step, 0);
-        g.addColorStop(0, '#0a0a0a');
-        g.addColorStop(0.5, '#ffffff');
-        g.addColorStop(1, '#0a0a0a');
-        ctx.fillStyle = g;
-        ctx.fillRect(i * step, 12, step, 104);
-      }
-      const tex = new THREE.CanvasTexture(c);
-      tex.wrapS = THREE.RepeatWrapping;
-      tex.wrapT = THREE.ClampToEdgeWrapping;
-      return tex;
-    }
-
-    function createCapTopTexture() {
-      const c = document.createElement('canvas');
-      c.width = 512;
-      c.height = 512;
-      const ctx = c.getContext('2d');
-      ctx.fillStyle = '#141418';
-      ctx.fillRect(0, 0, 512, 512);
-      ctx.strokeStyle = 'rgba(255,255,255,0.28)';
-      ctx.lineWidth = 8;
-      ctx.beginPath();
-      ctx.arc(256, 256, 212, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = '800 185px "Syne", sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('J', 256, 266);
-      const tex = new THREE.CanvasTexture(c);
-      tex.colorSpace = THREE.SRGBColorSpace;
-      return tex;
-    }
-
-    // --- Procedural 360° Bottle Label Canvas Texture (JOOZ) ---
-    const labelCanvas = document.createElement('canvas');
-    labelCanvas.width = 2048;
-    labelCanvas.height = 1024;
-    const labelTexture = new THREE.CanvasTexture(labelCanvas);
-    labelTexture.colorSpace = THREE.SRGBColorSpace;
-    labelTexture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-    labelTexture.wrapS = THREE.RepeatWrapping;
-
+    // --- Canvas Helper ---
     function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
       const words = text.split(' ');
-      let line = '';
-      let cy = y;
+      let line = '', cy = y;
       for (let n = 0; n < words.length; n++) {
         const testLine = line + words[n] + ' ';
         if (ctx.measureText(testLine).width > maxWidth && n > 0) {
@@ -1249,165 +1168,179 @@
       ctx.fillText(line, x, cy);
     }
 
-    function drawBottleLabel(flavor) {
-      const ctx = labelCanvas.getContext('2d');
-      const W = labelCanvas.width;
-      const H = labelCanvas.height;
+    function drawLogoCentered(ctx, cx, cy, maxW, maxH) {
+      if (logoLoaded) {
+        const ratio = logoImg.width / logoImg.height;
+        let w = maxW, h = w / ratio;
+        if (h > maxH) { h = maxH; w = h * ratio; }
+        ctx.drawImage(logoImg, cx - w / 2, cy - h / 2, w, h);
+      } else {
+        ctx.fillStyle = '#DFC17B';
+        ctx.font = '700 130px "Cormorant Garamond", serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('JOOZI', cx, cy + 40);
+      }
+    }
+
+    // --- 3 Dynamic Textures: Can Label, Powder Jar Label, Stick Packet Front/Back ---
+    const canCanvas = document.createElement('canvas');
+    canCanvas.width = 2048; canCanvas.height = 1024;
+    const canTexture = new THREE.CanvasTexture(canCanvas);
+    canTexture.colorSpace = THREE.SRGBColorSpace;
+    canTexture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    canTexture.wrapS = THREE.RepeatWrapping;
+
+    const jarCanvas = document.createElement('canvas');
+    jarCanvas.width = 2048; jarCanvas.height = 1024;
+    const jarTexture = new THREE.CanvasTexture(jarCanvas);
+    jarTexture.colorSpace = THREE.SRGBColorSpace;
+    jarTexture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    jarTexture.wrapS = THREE.RepeatWrapping;
+
+    const packetCanvas = document.createElement('canvas');
+    packetCanvas.width = 1024; packetCanvas.height = 2048;
+    const packetTexture = new THREE.CanvasTexture(packetCanvas);
+    packetTexture.colorSpace = THREE.SRGBColorSpace;
+    packetTexture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+
+    function drawCanLabel(flavor) {
+      const ctx = canCanvas.getContext('2d');
+      const W = 2048, H = 1024;
       const t = flavor.theme;
 
-      const bgGrad = ctx.createLinearGradient(0, 0, W, H);
-      bgGrad.addColorStop(0, '#0C0C10');
-      bgGrad.addColorStop(0.28, t.labelBg1);
-      bgGrad.addColorStop(0.5, '#0A0A0E');
-      bgGrad.addColorStop(1, '#0C0C10');
-      ctx.fillStyle = bgGrad;
+      // Dark obsidian satin aluminum base with rich flavor glow
+      const bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, '#0C0C10');
+      bg.addColorStop(0.24, t.labelBg1);
+      bg.addColorStop(0.5, '#09090D');
+      bg.addColorStop(1, '#0B0B10');
+      ctx.fillStyle = bg;
       ctx.fillRect(0, 0, W, H);
 
-      const frontGrad = ctx.createLinearGradient(60, 0, 820, H);
-      frontGrad.addColorStop(0, t.accent);
-      frontGrad.addColorStop(0.65, t.labelBg2);
-      frontGrad.addColorStop(1, t.labelBg1);
-      ctx.fillStyle = frontGrad;
-      ctx.fillRect(40, 46, 860, H - 92);
+      // Front luxury dark-to-flavor gradient panel
+      const fg = ctx.createLinearGradient(40, 0, 880, H);
+      fg.addColorStop(0, '#111116');
+      fg.addColorStop(0.45, t.labelBg1);
+      fg.addColorStop(0.85, t.labelBg2);
+      fg.addColorStop(1, '#121218');
+      ctx.fillStyle = fg;
+      ctx.fillRect(40, 38, 860, H - 76);
 
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(40, 46, 860, H - 92);
-      ctx.clip();
-      ctx.fillStyle = 'rgba(0,0,0,0.16)';
-      for (let i = -300; i < 1100; i += 95) {
-        ctx.beginPath();
-        ctx.moveTo(i, 0);
-        ctx.lineTo(i + 42, 0);
-        ctx.lineTo(i - 220, H);
-        ctx.lineTo(i - 262, H);
-        ctx.closePath();
-        ctx.fill();
-      }
-      const orb = ctx.createRadialGradient(470, 490, 20, 470, 490, 390);
-      orb.addColorStop(0, 'rgba(255,255,255,0.22)');
-      orb.addColorStop(1, 'rgba(255,255,255,0)');
+      // Radiant flavor halo behind gold logo
+      const orb = ctx.createRadialGradient(470, 380, 30, 470, 380, 410);
+      orb.addColorStop(0, `rgba(${t.accentRgb}, 0.42)`);
+      orb.addColorStop(0.6, `rgba(${t.accentRgb}, 0.12)`);
+      orb.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = orb;
-      ctx.fillRect(40, 46, 860, H - 92);
-      ctx.restore();
+      ctx.fillRect(40, 38, 860, H - 76);
+
+      // Champagne gold pinstripe trim top & bottom
+      ctx.fillStyle = '#DFC17B';
+      ctx.fillRect(0, 34, W, 6);
+      ctx.fillRect(0, H - 40, W, 6);
+
+      // PANEL 1: FRONT (Center x = 470)
+      ctx.textAlign = 'center';
+      ctx.fillStyle = 'rgba(9,9,11,0.75)';
+      ctx.fillRect(255, 76, 430, 44);
+      ctx.strokeStyle = 'rgba(223,193,123,0.45)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(255, 76, 430, 44);
+      ctx.fillStyle = '#DFC17B';
+      ctx.font = '700 20px "JetBrains Mono", monospace';
+      ctx.fillText(`SPARKLING HYDRATION  •  ${flavor.code}`, 470, 105);
+
+      // Exact uploaded Gold JOOZI Logo!
+      drawLogoCentered(ctx, 470, 305, 620, 340);
+
+      // Subtle gold divider
+      ctx.fillStyle = '#DFC17B';
+      ctx.fillRect(230, 488, 480, 3);
+
+      // Flavor Name
+      const [w1, w2] = flavor.shortName.split(' ');
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 94px "Syne", sans-serif';
+      ctx.fillText(w1, 470, 588);
+      ctx.fillStyle = t.accent;
+      ctx.fillText(w2 || '', 470, 682);
 
       ctx.fillStyle = 'rgba(255,255,255,0.88)';
-      ctx.fillRect(0, 42, W, 5);
-      ctx.fillRect(0, H - 47, W, 5);
+      ctx.font = '600 23px "Space Grotesk", sans-serif';
+      ctx.fillText(flavor.sub.toUpperCase(), 470, 748);
 
-      // PANEL 1: FRONT LABEL
-      ctx.textAlign = 'center';
-      ctx.fillStyle = '#09090B';
-      ctx.fillRect(280, 94, 380, 46);
+      // Spec bar
+      ctx.fillStyle = 'rgba(9,9,11,0.85)';
+      ctx.fillRect(105, 804, 730, 86);
+      ctx.strokeStyle = 'rgba(223,193,123,0.4)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(105, 804, 730, 86);
       ctx.fillStyle = '#FFFFFF';
       ctx.font = '700 22px "JetBrains Mono", monospace';
-      ctx.fillText(`JOOZ  •  ${flavor.code}  •  DROP 01`, 470, 125);
-
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = '800 184px "Syne", sans-serif';
-      ctx.shadowColor = 'rgba(0,0,0,0.38)';
-      ctx.shadowBlur = 24;
-      ctx.fillText('JOOZ', 470, 336);
-      ctx.shadowBlur = 0;
-
-      ctx.fillStyle = '#09090B';
-      ctx.fillRect(145, 382, 650, 10);
-
-      const [word1, word2] = flavor.shortName.split(' ');
-      ctx.fillStyle = '#09090B';
-      ctx.font = '800 108px "Syne", sans-serif';
-      ctx.fillText(word1, 470, 508);
-      ctx.fillStyle = '#FFFFFF';
-      ctx.fillText(word2 || '', 470, 614);
-
-      ctx.fillStyle = 'rgba(255,255,255,0.92)';
-      ctx.font = '600 25px "Space Grotesk", sans-serif';
-      ctx.fillText(flavor.sub.toUpperCase(), 470, 690);
-
-      const specs = [`${flavor.calories} CAL`, `${flavor.hydration}MG ELECTROLYTES`, '16 FL OZ (473ML)'];
-      ctx.fillStyle = 'rgba(9,9,11,0.84)';
-      ctx.fillRect(105, 765, 730, 96);
-      ctx.strokeStyle = 'rgba(255,255,255,0.28)';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(105, 765, 730, 96);
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = '700 23px "JetBrains Mono", monospace';
-      ctx.fillText(specs.join('   |   '), 470, 822);
+      ctx.fillText(`${flavor.calories} CAL   |   ${flavor.hydration}MG ELECTROLYTES   |   12 FL OZ`, 470, 855);
 
       // PANEL 2: SIDE / NUTRITION FACTS
-      const nx = 965, ny = 96, nw = 455, nh = 830;
-      ctx.fillStyle = '#121217';
+      const nx = 965, ny = 88, nw = 455, nh = 840;
+      ctx.fillStyle = '#111116';
       ctx.fillRect(nx, ny, nw, nh);
-      ctx.strokeStyle = 'rgba(255,255,255,0.75)';
-      ctx.lineWidth = 4;
+      ctx.strokeStyle = 'rgba(223,193,123,0.65)';
+      ctx.lineWidth = 3;
       ctx.strokeRect(nx, ny, nw, nh);
 
       ctx.textAlign = 'left';
       ctx.fillStyle = '#FFFFFF';
       ctx.font = '800 48px "Space Grotesk", sans-serif';
       ctx.fillText('Nutrition Facts', nx + 24, ny + 64);
-
-      ctx.font = '400 22px "Space Grotesk", sans-serif';
-      ctx.fillStyle = '#D4D4D8';
-      ctx.fillText('1 serving per bottle', nx + 24, ny + 104);
-      ctx.font = '700 23px "Space Grotesk", sans-serif';
-      ctx.fillStyle = '#FFFFFF';
-      ctx.fillText('Serving size         1 Bottle (473mL)', nx + 24, ny + 138);
-
-      ctx.fillStyle = '#FFFFFF';
-      ctx.fillRect(nx + 22, ny + 158, nw - 44, 14);
-      ctx.font = '700 20px "Space Grotesk", sans-serif';
-      ctx.fillText('Amount per serving', nx + 24, ny + 200);
-      ctx.font = '800 54px "Space Grotesk", sans-serif';
-      ctx.fillText('Calories', nx + 24, ny + 258);
+      ctx.font = '700 22px "Space Grotesk", sans-serif';
+      ctx.fillText('Serving size         1 Can (355mL)', nx + 24, ny + 122);
+      ctx.fillRect(nx + 22, ny + 146, nw - 44, 12);
+      ctx.font = '800 52px "Space Grotesk", sans-serif';
+      ctx.fillText('Calories', nx + 24, ny + 236);
       ctx.textAlign = 'right';
-      ctx.fillStyle = t.accent;
-      ctx.font = '800 68px "Syne", sans-serif';
-      ctx.fillText(String(flavor.calories), nx + nw - 24, ny + 260);
-
+      ctx.fillStyle = '#DFC17B';
+      ctx.font = '800 66px "Syne", sans-serif';
+      ctx.fillText(String(flavor.calories), nx + nw - 24, ny + 238);
       ctx.fillStyle = '#FFFFFF';
-      ctx.fillRect(nx + 22, ny + 282, nw - 44, 7);
+      ctx.fillRect(nx + 22, ny + 264, nw - 44, 6);
 
       const rows = [
         ['Total Fat 0g', '0%'],
         ['Sodium 160mg', '7%'],
         ['Total Carbohydrate 9g', '3%'],
         [`  Total Sugars ${flavor.sugar}`, ''],
-        ['Protein 0g', '0%'],
         ['Potassium 260mg', '6%'],
         ['Vitamin C 108mg', '120%'],
       ];
-
-      let ry = ny + 324;
-      rows.forEach(([left, right]) => {
+      let ry = ny + 312;
+      rows.forEach(([l, r]) => {
         ctx.textAlign = 'left';
         ctx.fillStyle = '#F4F4F5';
         ctx.font = '600 22px "Space Grotesk", sans-serif';
-        ctx.fillText(left, nx + 24, ry);
-        if (right) {
+        ctx.fillText(l, nx + 24, ry);
+        if (r) {
           ctx.textAlign = 'right';
           ctx.font = '700 22px "JetBrains Mono", monospace';
-          ctx.fillText(right, nx + nw - 24, ry);
+          ctx.fillText(r, nx + nw - 24, ry);
         }
         ctx.fillStyle = 'rgba(255,255,255,0.22)';
         ctx.fillRect(nx + 22, ry + 14, nw - 44, 2);
-        ry += 44;
+        ry += 48;
       });
 
       ctx.textAlign = 'left';
-      ctx.fillStyle = t.accent;
+      ctx.fillStyle = '#DFC17B';
       ctx.font = '700 20px "JetBrains Mono", monospace';
       ctx.fillText('CLEAN INGREDIENTS:', nx + 24, ry + 26);
       ctx.fillStyle = '#E4E4E7';
       ctx.font = '500 20px "Space Grotesk", sans-serif';
       wrapCanvasText(ctx, flavor.ingredients.join(', ') + '.', nx + 24, ry + 60, nw - 48, 28);
 
-      // PANEL 3: BACK BRANDING & BARCODE
+      // PANEL 3: BACK MANIFESTO & BARCODE
       const bx = 1500, bw = 490;
       ctx.textAlign = 'left';
-      ctx.fillStyle = t.accent;
+      ctx.fillStyle = '#DFC17B';
       ctx.font = '700 22px "JetBrains Mono", monospace';
-      ctx.fillText('/// COLD-PRESSED HYDRATION', bx, 145);
+      ctx.fillText('/// COLD-PRESSED SPARKLING', bx, 145);
 
       ctx.fillStyle = '#FFFFFF';
       ctx.font = '800 54px "Syne", sans-serif';
@@ -1418,20 +1351,17 @@
       ctx.font = '400 23px "Space Grotesk", sans-serif';
       wrapCanvasText(
         ctx,
-        'Crafted in small cold-pressed batches for late nights, studio sessions, and daily movement. Zero artificial dyes. Always serve at 36°F.',
-        bx,
-        345,
-        bw - 20,
-        34
+        'Available in chilled 12 oz cans, 30-scoop matte powder jars, and single-serve travel stick packets. Zero synthetic dyes.',
+        bx, 345, bw - 20, 34
       );
 
-      ctx.fillStyle = 'rgba(255,255,255,0.08)';
+      ctx.fillStyle = 'rgba(255,255,255,0.06)';
       ctx.fillRect(bx, 510, bw - 20, 96);
       ctx.fillStyle = '#FFFFFF';
       ctx.font = '700 22px "JetBrains Mono", monospace';
-      ctx.fillText('BATCH #2026-JZ   •   SHAKE GENTLY', bx + 20, 550);
-      ctx.fillStyle = t.accent;
-      ctx.fillText('@DRINKJOOZ   •   JOOZ.CO', bx + 20, 586);
+      ctx.fillText('BATCH #2026-JZ   •   SERVE AT 36°F', bx + 20, 550);
+      ctx.fillStyle = '#DFC17B';
+      ctx.fillText('@DRINKJOOZI   •   JOOZI.CO', bx + 20, 586);
 
       const barX = bx, barY = 660, barW = 360, barH = 225;
       ctx.fillStyle = '#FFFFFF';
@@ -1453,165 +1383,309 @@
       ctx.textAlign = 'center';
       ctx.fillText(flavor.sku, barX + barW / 2, barY + barH - 14);
 
-      labelTexture.needsUpdate = true;
+      canTexture.needsUpdate = true;
     }
 
-    // --- Build Hyper-Realistic 3D JOOZ Bottle ---
-    const bottleRoot = new THREE.Group();
-    const bottleSpinGroup = new THREE.Group();
-    bottleRoot.add(bottleSpinGroup);
-    scene.add(bottleRoot);
+    function drawJarLabel(flavor) {
+      // Evoir-inspired minimalist matte obsidian apothecary jar label with gold accents
+      const ctx = jarCanvas.getContext('2d');
+      const W = 2048, H = 1024;
+      const t = flavor.theme;
 
-    const outerPoints = [
-      new THREE.Vector2(0.0, -1.86),   // Domed recessed glass punt
-      new THREE.Vector2(0.32, -1.90),
-      new THREE.Vector2(0.50, -2.04),
-      new THREE.Vector2(0.68, -2.04),
-      new THREE.Vector2(0.76, -1.94),
-      new THREE.Vector2(0.79, -1.78),
-      new THREE.Vector2(0.79, -0.35),
-      new THREE.Vector2(0.77, 0.25),
-      new THREE.Vector2(0.79, 0.72),
-      new THREE.Vector2(0.74, 1.05),
-      new THREE.Vector2(0.55, 1.38),
-      new THREE.Vector2(0.36, 1.66),
-      new THREE.Vector2(0.33, 1.88),
-      new THREE.Vector2(0.355, 1.97),
-      new THREE.Vector2(0.325, 2.02),
+      ctx.fillStyle = '#101014';
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle flavor band along left/bottom edge
+      const accentGrad = ctx.createLinearGradient(0, H - 180, 900, H);
+      accentGrad.addColorStop(0, t.accent);
+      accentGrad.addColorStop(1, '#101014');
+      ctx.fillStyle = accentGrad;
+      ctx.fillRect(0, H - 24, W, 24);
+
+      ctx.fillStyle = '#DFC17B';
+      ctx.fillRect(0, 28, W, 4);
+
+      // Front panel (x = 480)
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#DFC17B';
+      ctx.font = '700 22px "JetBrains Mono", monospace';
+      ctx.fillText('DAILY HYDRATION POWDER  •  30 SERVINGS', 480, 120);
+
+      drawLogoCentered(ctx, 480, 315, 580, 310);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 84px "Syne", sans-serif';
+      ctx.fillText(flavor.shortName, 480, 560);
+
+      ctx.fillStyle = t.accent;
+      ctx.font = '600 26px "Space Grotesk", sans-serif';
+      ctx.fillText(flavor.sub.toUpperCase(), 480, 626);
+
+      // Evoir-style clinical spec boxes
+      ctx.strokeStyle = 'rgba(223,193,123,0.45)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(110, 700, 740, 130);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '700 24px "JetBrains Mono", monospace';
+      ctx.fillText(`1 SCOOP IN 12 OZ COLD WATER   •   ${flavor.hydration}MG ELECTROLYTES`, 480, 756);
+      ctx.fillStyle = '#A1A1AA';
+      ctx.font = '500 22px "JetBrains Mono", monospace';
+      ctx.fillText(`NET WT 9.5 OZ (270G)   •   ${flavor.boost}   •   NO ARTIFICIAL DYES`, 480, 800);
+
+      // Side Supplement Facts
+      const nx = 1040, ny = 110, nw = 880, nh = 780;
+      ctx.fillStyle = '#15151B';
+      ctx.fillRect(nx, ny, nw, nh);
+      ctx.strokeStyle = 'rgba(223,193,123,0.45)';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(nx, ny, nw, nh);
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 46px "Space Grotesk", sans-serif';
+      ctx.fillText('Supplement Facts — Daily Powder Stack', nx + 36, ny + 74);
+      ctx.fillStyle = '#DFC17B';
+      ctx.font = '700 24px "JetBrains Mono", monospace';
+      ctx.fillText('30 SCOOPS PER CONTAINER  •  SERVING SIZE: 1 SCOOP (9G)', nx + 36, ny + 126);
+
+      ctx.fillStyle = 'rgba(255,255,255,0.2)';
+      ctx.fillRect(nx + 36, ny + 156, nw - 72, 4);
+
+      const jarSpecs = [
+        ['Calories', `${flavor.calories} cal`],
+        ['Electrolyte Complex (Na / K / Mg)', `${flavor.hydration} mg`],
+        ['Vitamin C + Botanical Extract', '108 mg (120% DV)'],
+        ['Organic Fruit & Agave Sugars', `${flavor.sugar}`],
+      ];
+      let jy = ny + 225;
+      jarSpecs.forEach(([k, v]) => {
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#E4E4E7';
+        ctx.font = '600 28px "Space Grotesk", sans-serif';
+        ctx.fillText(k, nx + 36, jy);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#DFC17B';
+        ctx.font = '700 28px "JetBrains Mono", monospace';
+        ctx.fillText(v, nx + nw - 36, jy);
+        ctx.fillStyle = 'rgba(255,255,255,0.12)';
+        ctx.fillRect(nx + 36, jy + 22, nw - 72, 2);
+        jy += 76;
+      });
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#A1A1AA';
+      ctx.font = '500 24px "Space Grotesk", sans-serif';
+      wrapCanvasText(ctx, 'Ingredients: ' + flavor.ingredients.join(', ') + '.', nx + 36, jy + 35, nw - 72, 34);
+
+      jarTexture.needsUpdate = true;
+    }
+
+    function drawPacketTexture(flavor) {
+      const ctx = packetCanvas.getContext('2d');
+      const W = 1024, H = 2048;
+      const t = flavor.theme;
+
+      const bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, '#121218');
+      bg.addColorStop(0.55, t.labelBg1);
+      bg.addColorStop(1, t.labelBg2);
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Top tear-here dashed line
+      ctx.strokeStyle = 'rgba(223,193,123,0.75)';
+      ctx.lineWidth = 5;
+      ctx.setLineDash([18, 14]);
+      ctx.beginPath();
+      ctx.moveTo(60, 190);
+      ctx.lineTo(W - 60, 190);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#DFC17B';
+      ctx.font = '700 28px "JetBrains Mono", monospace';
+      ctx.fillText('TEAR HERE  •  POUR INTO 12 OZ COLD WATER', W / 2, 145);
+
+      drawLogoCentered(ctx, W / 2, 560, 780, 420);
+
+      ctx.fillStyle = '#DFC17B';
+      ctx.fillRect(180, 820, W - 360, 4);
+
+      const [w1, w2] = flavor.shortName.split(' ');
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 116px "Syne", sans-serif';
+      ctx.fillText(w1, W / 2, 985);
+      ctx.fillStyle = t.accent;
+      ctx.fillText(w2 || '', W / 2, 1105);
+
+      ctx.fillStyle = 'rgba(255,255,255,0.9)';
+      ctx.font = '600 32px "Space Grotesk", sans-serif';
+      ctx.fillText('SINGLE-SERVE HYDRATION PACKET', W / 2, 1210);
+
+      ctx.fillStyle = 'rgba(9,9,11,0.78)';
+      ctx.fillRect(90, 1340, W - 180, 340);
+      ctx.strokeStyle = 'rgba(223,193,123,0.45)';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(90, 1340, W - 180, 340);
+
+      ctx.fillStyle = '#DFC17B';
+      ctx.font = '700 30px "JetBrains Mono", monospace';
+      ctx.fillText(`${flavor.hydration}MG ELECTROLYTES   •   ${flavor.calories} CAL`, W / 2, 1435);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '500 28px "Space Grotesk", sans-serif';
+      ctx.fillText(flavor.sub, W / 2, 1515);
+      ctx.fillStyle = '#A1A1AA';
+      ctx.font = '700 26px "JetBrains Mono", monospace';
+      ctx.fillText(`NET WT 0.32 OZ (9G)   •   ${flavor.boost}`, W / 2, 1605);
+
+      packetTexture.needsUpdate = true;
+    }
+
+    function redrawAllTextures(flavor) {
+      drawCanLabel(flavor);
+      drawJarLabel(flavor);
+      drawPacketTexture(flavor);
+    }
+
+    // =========================================================
+    // 3. BUILD THE 3 PROCEDURAL 3D PACKAGING MODELS
+    // =========================================================
+    const vesselRoot = new THREE.Group();
+    const vesselSpinGroup = new THREE.Group();
+    vesselRoot.add(vesselSpinGroup);
+    scene.add(vesselRoot);
+
+    const silverAluminumMat = new THREE.MeshStandardMaterial({
+      color: 0xe6e8ec,
+      metalness: 0.94,
+      roughness: 0.19,
+      envMapIntensity: 1.75,
+    });
+
+    const champagneGoldMat = new THREE.MeshStandardMaterial({
+      color: 0xdfc17b,
+      metalness: 0.92,
+      roughness: 0.22,
+      envMapIntensity: 1.65,
+    });
+
+    // ---------------------------------------------------------
+    // MODEL A: SLEEK 12 FL OZ ALUMINUM SODA CAN + 3D PULL-TAB
+    // ---------------------------------------------------------
+    const canGroup = new THREE.Group();
+    vesselSpinGroup.add(canGroup);
+
+    const canProfile = [
+      new THREE.Vector2(0.0, -1.68),   // Concave domed bottom center
+      new THREE.Vector2(0.42, -1.72),
+      new THREE.Vector2(0.56, -1.84),  // Bottom chime contact ring
+      new THREE.Vector2(0.62, -1.82),
+      new THREE.Vector2(0.73, -1.62),  // Tapered bottom skirt
+      new THREE.Vector2(0.74, -1.52),
+      new THREE.Vector2(0.74, 1.38),   // Sleek cylindrical body
+      new THREE.Vector2(0.71, 1.54),   // Angled upper neck shoulder
+      new THREE.Vector2(0.60, 1.78),
+      new THREE.Vector2(0.58, 1.85),   // Top seam neck
+      new THREE.Vector2(0.55, 1.85),
+      new THREE.Vector2(0.54, 1.77),   // Recessed lid dish
+      new THREE.Vector2(0.0, 1.76),
     ];
 
-    function getBottleRadiusAtY(y) {
-      for (let i = 0; i < outerPoints.length - 1; i++) {
-        const a = outerPoints[i], b = outerPoints[i + 1];
+    function getCanRadiusAtY(y) {
+      for (let i = 0; i < canProfile.length - 1; i++) {
+        const a = canProfile[i], b = canProfile[i + 1];
         if ((y >= a.y && y <= b.y) || (y >= b.y && y <= a.y)) {
           if (Math.abs(b.y - a.y) < 1e-4) return b.x;
           return a.x + (b.x - a.x) * ((y - a.y) / (b.y - a.y));
         }
       }
-      return 0.79;
+      return 0.74;
     }
 
-    const outerGeo = new THREE.LatheGeometry(outerPoints, 96);
-    const glassMat = new THREE.MeshPhysicalMaterial({
-      color: 0xffffff,
-      transmission: 0.93,
-      opacity: 1,
-      transparent: true,
-      roughness: 0.11,
+    // Bare aluminum body (visible at top shoulder, lid, and bottom chime)
+    const canBodyMesh = new THREE.Mesh(new THREE.LatheGeometry(canProfile, 96), silverAluminumMat);
+    canGroup.add(canBodyMesh);
+
+    // Rolled double-seam lip rim at top of can
+    const seamRim = new THREE.Mesh(new THREE.TorusGeometry(0.575, 0.026, 16, 72), silverAluminumMat);
+    seamRim.rotation.x = Math.PI / 2;
+    seamRim.position.y = 1.855;
+    canGroup.add(seamRim);
+
+    // Scored oval drink opening indent on the lid
+    const scoreRing = new THREE.Mesh(
+      new THREE.TorusGeometry(0.145, 0.008, 10, 32),
+      new THREE.MeshStandardMaterial({ color: 0x9ca3af, metalness: 0.9, roughness: 0.35 })
+    );
+    scoreRing.rotation.x = Math.PI / 2;
+    scoreRing.scale.set(0.82, 1.15, 1);
+    scoreRing.position.set(0, 1.775, 0.17);
+    canGroup.add(scoreRing);
+
+    // Real 3D Riveted Pull-Tab Assembly!
+    const pullTabGroup = new THREE.Group();
+    pullTabGroup.position.set(0, 1.785, -0.02);
+
+    // Center rivet stud
+    const rivet = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.046, 0.03, 24), silverAluminumMat);
+    rivet.position.set(0, 0.005, 0.02);
+    pullTabGroup.add(rivet);
+
+    // Sculpted extruded pull-tab plate with thumb hole & lever hole
+    const tabShape = new THREE.Shape();
+    tabShape.moveTo(-0.12, -0.26);
+    tabShape.quadraticCurveTo(-0.15, 0, -0.10, 0.24);
+    tabShape.quadraticCurveTo(0, 0.30, 0.10, 0.24);
+    tabShape.quadraticCurveTo(0.15, 0, 0.12, -0.26);
+    tabShape.quadraticCurveTo(0, -0.32, -0.12, -0.26);
+
+    const fingerHole = new THREE.Path();
+    fingerHole.absellipse(0, -0.13, 0.072, 0.095, 0, Math.PI * 2, true, 0);
+    tabShape.holes.push(fingerHole);
+
+    const frontHole = new THREE.Path();
+    frontHole.absellipse(0, 0.12, 0.055, 0.068, 0, Math.PI * 2, true, 0);
+    tabShape.holes.push(frontHole);
+
+    const tabGeo = new THREE.ExtrudeGeometry(tabShape, {
+      depth: 0.016,
+      bevelEnabled: true,
+      bevelThickness: 0.006,
+      bevelSize: 0.005,
+      bevelSegments: 3,
+    });
+    const tabMesh = new THREE.Mesh(tabGeo, champagneGoldMat); // Gold luxury pull-tab!
+    tabMesh.rotation.x = Math.PI / 2;
+    tabMesh.position.set(0, 0.026, -0.02);
+    pullTabGroup.add(tabMesh);
+    canGroup.add(pullTabGroup);
+
+    // 360° Satin-Metallic Can Wrap Label
+    const canLabelMat = new THREE.MeshStandardMaterial({
+      map: canTexture,
+      roughness: 0.26,
       roughnessMap: condensationRough,
-      metalness: 0.0,
-      ior: 1.52,
-      thickness: 0.55,
-      clearcoat: 1.0,
-      clearcoatRoughness: 0.04,
+      metalness: 0.28,
       bumpMap: condensationBump,
-      bumpScale: 0.02,
-      envMapIntensity: 1.85,
+      bumpScale: 0.012,
+      envMapIntensity: 1.15,
     });
-    bottleSpinGroup.add(new THREE.Mesh(outerGeo, glassMat));
+    const canLabelMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.744, 0.744, 2.90, 96, 1, true), canLabelMat);
+    canLabelMesh.position.y = -0.07;
+    canLabelMesh.rotation.y = Math.PI * 0.98;
+    canGroup.add(canLabelMesh);
 
-    // Inner Liquid + Meniscus Highlight
-    const liquidPoints = [
-      new THREE.Vector2(0.0, -1.78),
-      new THREE.Vector2(0.46, -1.91),
-      new THREE.Vector2(0.68, -1.90),
-      new THREE.Vector2(0.73, -1.78),
-      new THREE.Vector2(0.73, -0.35),
-      new THREE.Vector2(0.71, 0.25),
-      new THREE.Vector2(0.73, 0.70),
-      new THREE.Vector2(0.66, 1.02),
-      new THREE.Vector2(0.49, 1.32),
-      new THREE.Vector2(0.45, 1.36),
-      new THREE.Vector2(0.0, 1.33),
-    ];
-    const liquidMat = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color(FLAVORS.mango.theme.liquidHex),
-      emissive: new THREE.Color(FLAVORS.mango.theme.liquidHex),
-      emissiveIntensity: 0.16,
-      transmission: 0.38,
-      roughness: 0.12,
-      metalness: 0.02,
-      ior: 1.333,
-      thickness: 1.45,
-      attenuationColor: new THREE.Color(FLAVORS.mango.theme.attenuationHex),
-      attenuationDistance: 1.05,
-    });
-    bottleSpinGroup.add(new THREE.Mesh(new THREE.LatheGeometry(liquidPoints, 72), liquidMat));
-
-    const meniscusMesh = new THREE.Mesh(
-      new THREE.TorusGeometry(0.45, 0.015, 12, 56),
-      new THREE.MeshPhysicalMaterial({
-        color: 0xffffff,
-        transparent: true,
-        opacity: 0.55,
-        roughness: 0.03,
-        metalness: 0.1,
-        clearcoat: 1.0,
-        envMapIntensity: 2.6,
-      })
-    );
-    meniscusMesh.rotation.x = Math.PI / 2;
-    meniscusMesh.position.y = 1.36;
-    bottleSpinGroup.add(meniscusMesh);
-
-    // 360° Custom Wrapped Label
-    const labelMat = new THREE.MeshStandardMaterial({
-      map: labelTexture,
-      roughness: 0.24,
-      metalness: 0.08,
-      bumpMap: condensationBump,
-      bumpScale: 0.006,
-      envMapIntensity: 1.0,
-    });
-    const labelMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.796, 0.796, 2.22, 96, 1, true), labelMat);
-    labelMesh.position.y = -0.52;
-    labelMesh.rotation.y = Math.PI * 0.98;
-    bottleSpinGroup.add(labelMesh);
-
-    // Knurled Metallic Cap + Embossed J Top + Chrome Collar
-    const capMat = new THREE.MeshStandardMaterial({
-      color: new THREE.Color(FLAVORS.mango.theme.capHex),
-      metalness: 0.92,
-      roughness: 0.18,
-      bumpMap: createCapKnurlMap(),
-      bumpScale: 0.028,
-      envMapIntensity: 1.65,
-    });
-    const capMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.365, 0.375, 0.35, 72), capMat);
-    capMesh.position.y = 2.09;
-    bottleSpinGroup.add(capMesh);
-
-    const capTop = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.335, 0.365, 0.048, 72),
-      new THREE.MeshStandardMaterial({
-        map: createCapTopTexture(),
-        metalness: 0.88,
-        roughness: 0.18,
-      })
-    );
-    capTop.position.y = 2.29;
-    bottleSpinGroup.add(capTop);
-
-    const collarMesh = new THREE.Mesh(
-      new THREE.TorusGeometry(0.358, 0.028, 16, 56),
-      new THREE.MeshStandardMaterial({ color: 0xededf0, metalness: 0.96, roughness: 0.12 })
-    );
-    collarMesh.rotation.x = Math.PI / 2;
-    collarMesh.position.y = 1.89;
-    bottleSpinGroup.add(collarMesh);
-
-    // --- HYPER-REALISTIC SCULPTED 3D TEARDROP CONDENSATION DROPLETS ---
+    // --- 340 SCULPTED 3D TEARDROP CONDENSATION BEADS + 18 SLIDING DRIPS ON CAN ---
     function createTeardropGeometry() {
       const g = new THREE.SphereGeometry(1, 10, 10);
       const pos = g.attributes.position;
       for (let i = 0; i < pos.count; i++) {
-        let x = pos.getX(i);
-        let y = pos.getY(i);
-        let z = pos.getZ(i);
+        let x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
         const t = (y + 1) * 0.5;
-        const widthMod = 1.12 - t * 0.36;
-        x *= widthMod;
-        z *= widthMod * (z < 0 ? 0.35 : 0.72);
+        const w = 1.12 - t * 0.36;
+        x *= w;
+        z *= w * (z < 0 ? 0.35 : 0.72);
         y *= 1.25;
         pos.setXYZ(i, x, y, z);
       }
@@ -1620,10 +1694,10 @@
     }
 
     const teardropGeo = createTeardropGeometry();
-    const realisticDropMat = new THREE.MeshPhysicalMaterial({
+    const wetDropMat = new THREE.MeshPhysicalMaterial({
       color: 0xeef8ff,
       transparent: true,
-      opacity: 0.62,
+      opacity: 0.64,
       roughness: 0.02,
       metalness: 0.14,
       ior: 1.333,
@@ -1636,21 +1710,15 @@
       depthWrite: false,
     });
 
-    // 360 Static Sculpted 3D Water Beads across shoulder, neck, base, and label
-    const DROP_COUNT = 360;
-    const dropletsMesh = new THREE.InstancedMesh(teardropGeo, realisticDropMat, DROP_COUNT);
+    const DROP_COUNT = 340;
+    const dropletsMesh = new THREE.InstancedMesh(teardropGeo, wetDropMat, DROP_COUNT);
     const dropDummy = new THREE.Object3D();
 
     for (let i = 0; i < DROP_COUNT; i++) {
-      const band = Math.random();
-      let y;
-      if (band < 0.46) y = 0.62 + Math.random() * 1.15;
-      else if (band < 0.68) y = -1.92 + Math.random() * 0.30;
-      else y = -1.56 + Math.random() * 2.15;
-
+      const y = -1.56 + Math.random() * 3.22;
       const angle = Math.random() * Math.PI * 2;
-      const r = getBottleRadiusAtY(y) + (y > -1.62 && y < 0.62 ? 0.008 : 0.002);
-      const s = 0.011 + Math.pow(Math.random(), 2.0) * 0.036;
+      const r = getCanRadiusAtY(y) + 0.006;
+      const s = 0.011 + Math.pow(Math.random(), 2.0) * 0.034;
 
       dropDummy.position.set(Math.cos(angle) * r, y, Math.sin(angle) * r);
       dropDummy.lookAt(Math.cos(angle) * (r + 1), y, Math.sin(angle) * (r + 1));
@@ -1659,98 +1727,157 @@
       dropletsMesh.setMatrixAt(i, dropDummy.matrix);
     }
     dropletsMesh.instanceMatrix.needsUpdate = true;
-    bottleSpinGroup.add(dropletsMesh);
+    canGroup.add(dropletsMesh);
 
-    // 18 Animated Sliding Gravity Water Drips creeping down the cold glass!
     const DRIP_COUNT = 18;
-    const slidingDripsMesh = new THREE.InstancedMesh(teardropGeo, realisticDropMat, DRIP_COUNT);
+    const slidingDripsMesh = new THREE.InstancedMesh(teardropGeo, wetDropMat, DRIP_COUNT);
     const slidingDrips = Array.from({ length: DRIP_COUNT }, () => ({
       angle: Math.random() * Math.PI * 2,
-      y: -1.6 + Math.random() * 3.1,
-      speed: 0.055 + Math.random() * 0.095,
-      size: 0.026 + Math.random() * 0.018,
+      y: -1.5 + Math.random() * 3.0,
+      speed: 0.05 + Math.random() * 0.09,
+      size: 0.025 + Math.random() * 0.018,
       wobblePhase: Math.random() * Math.PI * 2,
     }));
-    bottleSpinGroup.add(slidingDripsMesh);
+    canGroup.add(slidingDripsMesh);
 
-    // 80 Internal Rising Carbonation Micro-Bubbles
-    const INT_BUBBLE_COUNT = 80;
-    const intBubblesMesh = new THREE.InstancedMesh(
-      new THREE.SphereGeometry(1, 8, 8),
-      new THREE.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: 0.55, roughness: 0.04, clearcoat: 1.0, envMapIntensity: 2.4, depthWrite: false }),
-      INT_BUBBLE_COUNT
+    // ---------------------------------------------------------
+    // MODEL B: EVOIR-STYLE MATTE 30-SCOOP POWDER JAR
+    // ---------------------------------------------------------
+    const jarGroup = new THREE.Group();
+    jarGroup.visible = false;
+    vesselSpinGroup.add(jarGroup);
+
+    const matteObsidianMat = new THREE.MeshStandardMaterial({
+      color: 0x15151a,
+      roughness: 0.48,
+      metalness: 0.14,
+      envMapIntensity: 1.0,
+    });
+
+    const jarProfile = [
+      new THREE.Vector2(0.0, -1.42),
+      new THREE.Vector2(0.84, -1.42),
+      new THREE.Vector2(0.96, -1.32),
+      new THREE.Vector2(0.98, -1.16),
+      new THREE.Vector2(0.98, 0.84),
+      new THREE.Vector2(0.92, 0.98),
+      new THREE.Vector2(0.84, 1.04),
+      new THREE.Vector2(0.0, 1.04),
+    ];
+    jarGroup.add(new THREE.Mesh(new THREE.LatheGeometry(jarProfile, 88), matteObsidianMat));
+
+    // Wide matte screw-on lid + brushed champagne-gold neck collar
+    const jarLid = new THREE.Mesh(new THREE.CylinderGeometry(0.92, 0.93, 0.42, 80), matteObsidianMat);
+    jarLid.position.y = 1.24;
+    jarGroup.add(jarLid);
+
+    const jarGoldRing = new THREE.Mesh(new THREE.TorusGeometry(0.925, 0.024, 16, 72), champagneGoldMat);
+    jarGoldRing.rotation.x = Math.PI / 2;
+    jarGoldRing.position.y = 1.03;
+    jarGroup.add(jarGoldRing);
+
+    const jarLabelMesh = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.986, 0.986, 1.92, 88, 1, true),
+      new THREE.MeshStandardMaterial({ map: jarTexture, roughness: 0.38, metalness: 0.12 })
     );
-    const intBubbleData = Array.from({ length: INT_BUBBLE_COUNT }, () => ({
-      angle: Math.random() * Math.PI * 2,
-      radialFrac: 0.15 + Math.random() * 0.72,
-      y: -1.68 + Math.random() * 2.9,
-      speed: 0.18 + Math.random() * 0.34,
-      size: 0.012 + Math.random() * 0.022,
-    }));
-    bottleSpinGroup.add(intBubblesMesh);
+    jarLabelMesh.position.y = -0.16;
+    jarLabelMesh.rotation.y = Math.PI * 0.98;
+    jarGroup.add(jarLabelMesh);
 
-    // Orbiting Ambient Ice Shards & Dew Drops
+    // ---------------------------------------------------------
+    // MODEL C: EVOIR-STYLE SINGLE-SERVE FOIL STICK PACKET
+    // ---------------------------------------------------------
+    const packetGroup = new THREE.Group();
+    packetGroup.visible = false;
+    vesselSpinGroup.add(packetGroup);
+
+    // Sculpted pillowed foil sachet body
+    const pktGeo = new THREE.BoxGeometry(1.12, 2.75, 0.26, 20, 28, 8);
+    const pPos = pktGeo.attributes.position;
+    for (let i = 0; i < pPos.count; i++) {
+      let x = pPos.getX(i), y = pPos.getY(i), z = pPos.getZ(i);
+      const ny = y / 1.375; // -1..1
+      const nx = x / 0.56;  // -1..1
+      // Pinch thickness flat at top/bottom heat seals and gently pillow in center
+      const pinchY = Math.max(0.08, 1 - Math.pow(Math.abs(ny), 3.4));
+      const pillowX = Math.max(0.35, 1 - Math.pow(Math.abs(nx), 2.4) * 0.65);
+      z *= pinchY * pillowX;
+      pPos.setXYZ(i, x, y, z);
+    }
+    pktGeo.computeVertexNormals();
+
+    const packetMat = new THREE.MeshStandardMaterial({
+      map: packetTexture,
+      roughness: 0.24,
+      metalness: 0.42,
+      envMapIntensity: 1.4,
+    });
+    const packetBody = new THREE.Mesh(pktGeo, packetMat);
+    packetGroup.add(packetBody);
+
+    // Crimped metallic top & bottom foil seals
+    const sealGeo = new THREE.BoxGeometry(1.14, 0.18, 0.032);
+    const topSeal = new THREE.Mesh(sealGeo, champagneGoldMat);
+    topSeal.position.y = 1.42;
+    packetGroup.add(topSeal);
+
+    const botSeal = new THREE.Mesh(sealGeo, champagneGoldMat);
+    botSeal.position.y = -1.42;
+    packetGroup.add(botSeal);
+
+    // --- Orbiting Ambient Ice Shards & Gold/Flavor Particles ---
     const particleGroup = new THREE.Group();
     scene.add(particleGroup);
 
     const bubbleMat = new THREE.MeshPhysicalMaterial({
       color: new THREE.Color(FLAVORS.mango.theme.particleHex),
-      transmission: 0.85,
-      roughness: 0.05,
-      metalness: 0.05,
-      ior: 1.35,
-      thickness: 0.25,
+      transparent: true,
+      opacity: 0.75,
+      roughness: 0.08,
+      metalness: 0.2,
       clearcoat: 1.0,
       envMapIntensity: 2.2,
     });
     const iceMat = new THREE.MeshPhysicalMaterial({
       color: 0xffffff,
-      transmission: 0.92,
+      transparent: true,
+      opacity: 0.55,
       roughness: 0.12,
-      ior: 1.31,
-      thickness: 0.38,
       clearcoat: 0.9,
       envMapIntensity: 2.0,
     });
 
     const particles = [];
-    const sphereGeo = new THREE.SphereGeometry(1, 14, 14);
+    const sphereGeo = new THREE.SphereGeometry(1, 12, 12);
     const iceGeo = new THREE.OctahedronGeometry(1, 0);
 
-    for (let i = 0; i < 32; i++) {
+    for (let i = 0; i < 30; i++) {
       const isIce = i % 4 === 0;
       const mesh = new THREE.Mesh(isIce ? iceGeo : sphereGeo, isIce ? iceMat : bubbleMat);
-      const radius = 1.65 + Math.random() * 2.1;
+      const radius = 1.65 + Math.random() * 2.0;
       const angle = Math.random() * Math.PI * 2;
-      const y = (Math.random() - 0.5) * 5.2;
-      const scale = isIce ? 0.05 + Math.random() * 0.06 : 0.025 + Math.random() * 0.05;
+      const y = (Math.random() - 0.5) * 5.0;
+      const scale = isIce ? 0.048 + Math.random() * 0.055 : 0.024 + Math.random() * 0.045;
       mesh.scale.setScalar(scale);
       mesh.position.set(Math.cos(angle) * radius, y, Math.sin(angle) * radius - 0.3);
       mesh.rotation.set(Math.random() * 3, Math.random() * 3, Math.random() * 3);
       particleGroup.add(mesh);
-
-      particles.push({
-        mesh,
-        ySpeed: 0.14 + Math.random() * 0.26,
-        rotSpeed: (Math.random() - 0.5) * 0.75,
-      });
+      particles.push({ mesh, ySpeed: 0.14 + Math.random() * 0.25, rotSpeed: (Math.random() - 0.5) * 0.7 });
     }
 
-    drawBottleLabel(FLAVORS[activeFlavorKey]);
+    redrawAllTextures(FLAVORS[activeFlavorKey]);
 
     // =========================================================
-    // 3. 6-PART SCROLL CHOREOGRAPHY (CAMERA ZOOM + 360° SPIN)
+    // 4. 6-PART SCROLL CHOREOGRAPHY (CAMERA ZOOM + 360° SPIN)
     // =========================================================
-    // Keyframes tied to scroll progress [0..1] across our 7 sections (Hero + 6 parts)
     const KEYFRAMES = [
-      // p,   spinDeg, posX,  posY,   scale, camZ, camY,  tiltX, tiltZ, label
-      { p: 0.00, deg: 0,   x: 0.00,  y: -0.30, s: 0.92, cz: 8.2, cy: 0.15,  tx: 0.04,  tz: 0.00, label: 'HERO' },
-      { p: 0.16, deg: 35,  x: -1.35, y: -1.10, s: 1.18, cz: 5.2, cy: 1.10,  tx: 0.26,  tz: -0.10, label: '01 CAP' },
-      { p: 0.33, deg: 0,   x: 1.75,  y: -0.12, s: 0.98, cz: 7.6, cy: 0.05,  tx: 0.04,  tz: 0.06,  label: '02 FRONT' },
-      { p: 0.50, deg: 62,  x: -1.45, y: -0.25, s: 1.24, cz: 5.3, cy: 0.28,  tx: 0.10,  tz: -0.12, label: '03 MACRO' },
-      { p: 0.67, deg: 122, x: -1.90, y: -0.08, s: 0.98, cz: 7.6, cy: 0.05,  tx: 0.05,  tz: 0.05,  label: '04 NUTRITION' },
-      { p: 0.83, deg: 238, x: 1.70,  y: 0.32,  s: 1.04, cz: 6.7, cy: -0.35, tx: -0.20, tz: -0.08, label: '05 BACK/PUNT' },
-      { p: 1.00, deg: 360, x: 0.00,  y: 0.28,  s: 0.74, cz: 8.6, cy: 0.20,  tx: 0.04,  tz: 0.00,  label: '06 LINEUP' },
+      { p: 0.00, deg: 0,   x: 0.00,  y: -0.34, s: 0.94, cz: 7.8, cy: 0.15,  tx: 0.04,  tz: 0.00, label: 'HERO' },
+      { p: 0.16, deg: 35,  x: -1.35, y: -1.05, s: 1.20, cz: 4.9, cy: 1.05,  tx: 0.36,  tz: -0.10, label: '01 PULL-TAB' },
+      { p: 0.33, deg: 0,   x: 1.72,  y: -0.12, s: 1.00, cz: 7.4, cy: 0.05,  tx: 0.04,  tz: 0.06,  label: '02 FRONT' },
+      { p: 0.50, deg: 62,  x: -1.45, y: -0.22, s: 1.24, cz: 5.1, cy: 0.24,  tx: 0.10,  tz: -0.12, label: '03 SWEAT' },
+      { p: 0.67, deg: 122, x: -1.88, y: -0.08, s: 1.00, cz: 7.4, cy: 0.05,  tx: 0.05,  tz: 0.05,  label: '04 NUTRITION' },
+      { p: 0.83, deg: 225, x: 1.65,  y: 0.05,  s: 1.02, cz: 6.8, cy: 0.05,  tx: 0.06,  tz: -0.08, label: '05 FORMATS' },
+      { p: 1.00, deg: 360, x: 0.00,  y: 0.25,  s: 0.74, cz: 8.4, cy: 0.20,  tx: 0.04,  tz: 0.00,  label: '06 SHOP ALL' },
     ];
 
     function sampleKeyframes(progress) {
@@ -1759,13 +1886,9 @@
 
       let i = 0;
       while (i < KEYFRAMES.length - 2 && progress > KEYFRAMES[i + 1].p) i++;
-      const a = KEYFRAMES[i];
-      const b = KEYFRAMES[i + 1];
+      const a = KEYFRAMES[i], b = KEYFRAMES[i + 1];
       const rawT = (progress - a.p) / Math.max(1e-4, b.p - a.p);
-      // Smoothstep easing between stops
       const t = rawT * rawT * (3 - 2 * rawT);
-
-      // Nearest station index for telemetry rail
       const idx = rawT < 0.5 ? i : i + 1;
 
       return {
@@ -1783,19 +1906,12 @@
     }
 
     const targetColors = {
-      liquid: new THREE.Color(FLAVORS.mango.theme.liquidHex),
+      tint: new THREE.Color(FLAVORS.mango.theme.tintHex),
       attenuation: new THREE.Color(FLAVORS.mango.theme.attenuationHex),
-      cap: new THREE.Color(FLAVORS.mango.theme.capHex),
       particle: new THREE.Color(FLAVORS.mango.theme.particleHex),
     };
 
-    let scrollProgress = 0;
-    let lerpedScroll = 0;
-    let pointerX = 0;
-    let pointerY = 0;
-    let flavorSwitchPulse = 0;
-    let lastStationIdx = -1;
-
+    let scrollProgress = 0, lerpedScroll = 0, pointerX = 0, pointerY = 0, switchPulse = 0, lastStationIdx = -1;
     const hudAngleEl = document.getElementById('hud-angle');
     const hudViewEl = document.getElementById('hud-view-label');
     const stationDots = document.querySelectorAll('.station-dot');
@@ -1828,86 +1944,62 @@
       lerpedScroll += (scrollProgress - lerpedScroll) * 0.085;
       const kf = sampleKeyframes(lerpedScroll);
 
-      // Update HUD telemetry & vertical station rail
       const dispDeg = Math.round(((kf.deg % 360) + 360) % 360);
       if (hudAngleEl) hudAngleEl.textContent = String(dispDeg).padStart(3, '0') + '°';
       if (hudViewEl) hudViewEl.textContent = kf.label;
 
       if (kf.idx !== lastStationIdx) {
         lastStationIdx = kf.idx;
-        stationDots.forEach((dot) => {
-          dot.classList.toggle('active', Number(dot.dataset.station) === kf.idx);
-        });
+        stationDots.forEach((dot) => dot.classList.toggle('active', Number(dot.dataset.station) === kf.idx));
       }
 
-      // Spin bottle smoothly + flavor switch twist
-      flavorSwitchPulse *= 0.92;
-      bottleSpinGroup.rotation.y = THREE.MathUtils.degToRad(kf.deg) + flavorSwitchPulse * 0.65;
+      switchPulse *= 0.91;
+      vesselSpinGroup.rotation.y = THREE.MathUtils.degToRad(kf.deg) + switchPulse * 0.85;
 
       const isDesktop = window.innerWidth >= 1024;
       const targetX = isDesktop ? kf.x : 0;
-      const targetY = isDesktop ? kf.y : (lerpedScroll > 0.85 ? 0.35 : -0.2);
+      const targetY = isDesktop ? kf.y : (lerpedScroll > 0.85 ? 0.32 : -0.22);
       const targetS = isDesktop ? kf.s : (lerpedScroll > 0.85 ? 0.68 : 0.82);
-      const targetCamZ = isDesktop ? kf.cz : 8.6;
+      const targetCamZ = isDesktop ? kf.cz : 8.4;
       const targetCamY = isDesktop ? kf.cy : 0.1;
 
-      bottleRoot.position.x += (targetX - bottleRoot.position.x) * 0.075;
-      bottleRoot.position.y += (targetY + Math.sin(elapsed * 1.35) * 0.06 - bottleRoot.position.y) * 0.075;
-      const nextScale = bottleRoot.scale.x + (targetS - bottleRoot.scale.x) * 0.075;
-      bottleRoot.scale.setScalar(nextScale);
+      vesselRoot.position.x += (targetX - vesselRoot.position.x) * 0.075;
+      vesselRoot.position.y += (targetY + Math.sin(elapsed * 1.35) * 0.055 - vesselRoot.position.y) * 0.075;
+      const nextScale = vesselRoot.scale.x + (targetS - vesselRoot.scale.x) * 0.075;
+      vesselRoot.scale.setScalar(nextScale);
 
       camera.position.z += (targetCamZ - camera.position.z) * 0.075;
       camera.position.y += (targetCamY - camera.position.y) * 0.075;
       camera.lookAt(0, targetCamY * 0.25, 0);
 
-      // Dynamic tilt + subtle mouse parallax
-      bottleRoot.rotation.x += (kf.tx + pointerY * 0.05 - bottleRoot.rotation.x) * 0.075;
-      bottleRoot.rotation.z += (kf.tz - pointerX * 0.05 - bottleRoot.rotation.z) * 0.075;
+      vesselRoot.rotation.x += (kf.tx + pointerY * 0.05 - vesselRoot.rotation.x) * 0.075;
+      vesselRoot.rotation.z += (kf.tz - pointerX * 0.05 - vesselRoot.rotation.z) * 0.075;
 
-      // Smooth flavor color transitions
-      liquidMat.color.lerp(targetColors.liquid, 0.08);
-      liquidMat.emissive.lerp(targetColors.liquid, 0.08);
-      liquidMat.attenuationColor.lerp(targetColors.attenuation, 0.08);
-      capMat.color.lerp(targetColors.cap, 0.08);
-      rimLight.color.lerp(targetColors.liquid, 0.08);
+      rimLight.color.lerp(targetColors.tint, 0.08);
       underGlowLight.color.lerp(targetColors.attenuation, 0.08);
       bubbleMat.color.lerp(targetColors.particle, 0.08);
 
-      // Animate sliding gravity water drips down the bottle!
-      for (let i = 0; i < DRIP_COUNT; i++) {
-        const d = slidingDrips[i];
-        d.y -= d.speed * dt;
-        if (d.y < -1.86) {
-          d.y = 1.62 + Math.random() * 0.15;
-          d.angle = Math.random() * Math.PI * 2;
+      // Animate sliding gravity drips on the Soda Can
+      if (canGroup.visible) {
+        for (let i = 0; i < DRIP_COUNT; i++) {
+          const d = slidingDrips[i];
+          d.y -= d.speed * dt;
+          if (d.y < -1.58) {
+            d.y = 1.48 + Math.random() * 0.12;
+            d.angle = Math.random() * Math.PI * 2;
+          }
+          const wobAngle = d.angle + Math.sin(d.y * 5.0 + d.wobblePhase) * 0.015;
+          const r = getCanRadiusAtY(d.y) + 0.009;
+          dropDummy.position.set(Math.cos(wobAngle) * r, d.y, Math.sin(wobAngle) * r);
+          dropDummy.lookAt(Math.cos(wobAngle) * (r + 1), d.y, Math.sin(wobAngle) * (r + 1));
+          dropDummy.scale.set(d.size * 0.9, d.size * 1.55, d.size * 0.9);
+          dropDummy.updateMatrix();
+          slidingDripsMesh.setMatrixAt(i, dropDummy.matrix);
         }
-        const wobAngle = d.angle + Math.sin(d.y * 5.0 + d.wobblePhase) * 0.015;
-        const r = getBottleRadiusAtY(d.y) + (d.y > -1.62 && d.y < 0.62 ? 0.01 : 0.004);
-        dropDummy.position.set(Math.cos(wobAngle) * r, d.y, Math.sin(wobAngle) * r);
-        dropDummy.lookAt(Math.cos(wobAngle) * (r + 1), d.y, Math.sin(wobAngle) * (r + 1));
-        dropDummy.scale.set(d.size * 0.9, d.size * 1.55, d.size * 0.9);
-        dropDummy.updateMatrix();
-        slidingDripsMesh.setMatrixAt(i, dropDummy.matrix);
+        slidingDripsMesh.instanceMatrix.needsUpdate = true;
       }
-      slidingDripsMesh.instanceMatrix.needsUpdate = true;
 
-      // Animate internal rising carbonation micro-bubbles
-      for (let i = 0; i < INT_BUBBLE_COUNT; i++) {
-        const b = intBubbleData[i];
-        b.y += b.speed * dt;
-        if (b.y > 1.26) b.y = -1.70;
-        const maxR = Math.max(0.14, getBottleRadiusAtY(b.y) - 0.12);
-        const r = maxR * b.radialFrac;
-        dropDummy.position.set(Math.cos(b.angle + elapsed * 0.25) * r, b.y, Math.sin(b.angle + elapsed * 0.25) * r);
-        dropDummy.rotation.set(0, 0, 0);
-        dropDummy.scale.setScalar(b.size);
-        dropDummy.updateMatrix();
-        intBubblesMesh.setMatrixAt(i, dropDummy.matrix);
-      }
-      intBubblesMesh.instanceMatrix.needsUpdate = true;
-
-      // Orbiting ice shards & dew particles
-      particleGroup.position.x = bottleRoot.position.x;
+      particleGroup.position.x = vesselRoot.position.x;
       particleGroup.rotation.y = elapsed * 0.07 + lerpedScroll * 1.8;
       for (const p of particles) {
         p.mesh.position.y += p.ySpeed * dt;
@@ -1923,8 +2015,27 @@
     animate();
 
     // =========================================================
-    // 4. FLAVOR SWITCHING & UI SYNC
+    // 5. FORMAT & FLAVOR SWITCHING
     // =========================================================
+    function setFormat(fmt) {
+      if (!FORMAT_META[fmt]) return;
+      activeFormat = fmt;
+      canGroup.visible = fmt === 'can';
+      jarGroup.visible = fmt === 'jar';
+      packetGroup.visible = fmt === 'packet';
+      switchPulse = 1.1;
+
+      document.getElementById('hero-format-label').textContent = FORMAT_META[fmt].heroLabel;
+
+      document.querySelectorAll('.format-pill').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.format === fmt);
+      });
+      document.querySelectorAll('.format-card').forEach((card) => {
+        const isCurrent = card.dataset.format === fmt;
+        card.style.borderColor = isCurrent ? 'rgba(223,193,123,0.65)' : 'rgba(255,255,255,0.09)';
+      });
+    }
+
     function setFlavor(key) {
       if (!FLAVORS[key]) return;
       activeFlavorKey = key;
@@ -1939,12 +2050,11 @@
       root.style.setProperty('--bg-glow-1', t.glow1);
       root.style.setProperty('--bg-glow-2', t.glow2);
 
-      targetColors.liquid.setHex(t.liquidHex);
+      targetColors.tint.setHex(t.tintHex);
       targetColors.attenuation.setHex(t.attenuationHex);
-      targetColors.cap.setHex(t.capHex);
       targetColors.particle.setHex(t.particleHex);
-      drawBottleLabel(f);
-      flavorSwitchPulse = 1.0;
+      redrawAllTextures(f);
+      switchPulse = 0.9;
 
       document.getElementById('hero-flavor-code').textContent = f.code;
       document.getElementById('hero-flavor-name').textContent = f.name;
@@ -1966,7 +2076,6 @@
         .map((n) => `<span class="px-3 py-1 rounded-full text-xs bg-white/[0.06] border border-white/10 text-zinc-200">${n}</span>`)
         .join('');
 
-      document.getElementById('macro-flavor-name').textContent = f.name;
       document.getElementById('back-sku-readout').textContent = f.sku;
 
       document.querySelectorAll('.flavor-pill').forEach((pill) => {
@@ -1986,17 +2095,19 @@
         .map(
           (ing, idx) => `
           <li class="flex items-center gap-3 rounded-xl bg-white/[0.04] border border-white/8 px-3.5 py-2.5 text-sm text-zinc-200">
-            <span class="font-mono text-[10px] text-zinc-500">0${idx + 1}</span>
+            <span class="font-mono text-[10px] text-amber-200/70">0${idx + 1}</span>
             <span>${ing}</span>
           </li>`
         )
         .join('');
-
-      document.querySelectorAll('[data-product-card]').forEach((card) => {
-        const isCurrent = card.dataset.productCard === key;
-        card.style.borderColor = isCurrent ? 'rgba(255,255,255,0.28)' : 'rgba(255,255,255,0.09)';
-      });
     }
+
+    document.querySelectorAll('[data-format]').forEach((el) => {
+      el.addEventListener('click', () => {
+        setFormat(el.dataset.format);
+        showToast(`3D Model switched to ${FORMAT_META[el.dataset.format].shortTitle}`);
+      });
+    });
 
     const pillBarEl = document.getElementById('flavor-pill-bar');
     pillBarEl.innerHTML = FLAVOR_KEYS.map((key) => {
@@ -2018,36 +2129,59 @@
     });
 
     document.getElementById('stop1-quick-add').addEventListener('click', () => {
-      addToCart(activeFlavorKey, '4pack');
+      addToCart(`can:${activeFlavorKey}`, '4pack');
     });
 
     // =========================================================
-    // 5. FULL LINEUP PRODUCT GRID
+    // 6. MULTI-CATEGORY SHOP GRID (CANS, POWDER JARS, PACKETS)
     // =========================================================
     const productGridEl = document.getElementById('product-grid');
 
+    function renderVesselGraphic(fmt, f) {
+      if (fmt === 'can') {
+        return `
+          <div class="relative w-12 h-24 rounded-md shadow-lg transition-transform duration-300 group-hover:scale-105" style="background: linear-gradient(160deg, #17171d 10%, ${f.theme.accent} 100%); box-shadow: 0 12px 28px rgba(${f.theme.accentRgb}, 0.38); border-top: 3px solid #e4e4e7; border-bottom: 3px solid #d4d4d8;">
+            <div class="absolute inset-x-1 top-5 bottom-4 rounded-sm bg-black/65 flex items-center justify-center px-1">
+              <img src="assets/joozi-logo.png" alt="JOOZI" class="w-10 object-contain" />
+            </div>
+          </div>`;
+      }
+      if (fmt === 'jar') {
+        return `
+          <div class="relative w-20 h-20 rounded-xl shadow-lg transition-transform duration-300 group-hover:scale-105 flex flex-col items-center justify-end" style="background: linear-gradient(160deg, #16161c 35%, ${f.theme.labelBg2}99 100%); border: 1px solid rgba(223,193,123,0.45); box-shadow: 0 12px 28px rgba(${f.theme.accentRgb}, 0.28);">
+            <div class="absolute -top-3 inset-x-1 h-4 rounded-t-md bg-zinc-900 border-b-2 border-[#DFC17B]"></div>
+            <div class="mb-3 flex flex-col items-center">
+              <img src="assets/joozi-logo.png" alt="JOOZI" class="w-12 object-contain" />
+              <span class="font-mono text-[7px] uppercase tracking-widest text-amber-200 mt-1">30 SCOOPS</span>
+            </div>
+          </div>`;
+      }
+      return `
+        <div class="relative w-11 h-24 rounded-sm shadow-lg transition-transform duration-300 group-hover:scale-105 flex items-center justify-center" style="background: linear-gradient(170deg, #15151b 20%, ${f.theme.accent}cc 100%); border-top: 4px solid #DFC17B; border-bottom: 4px solid #DFC17B; box-shadow: 0 12px 26px rgba(${f.theme.accentRgb}, 0.34);">
+          <img src="assets/joozi-logo.png" alt="JOOZI" class="w-9 object-contain -rotate-90" />
+        </div>`;
+    }
+
     function renderProductGrid() {
-      productGridEl.innerHTML = FLAVOR_KEYS.map((key) => {
-        const f = FLAVORS[key];
-        const selectedPackId = cardPackSelection[key];
-        const selectedPack = PACK_SIZES.find((p) => p.id === selectedPackId);
+      const filtered = activeCategory === 'all' ? CATALOG : CATALOG.filter((p) => p.format === activeCategory);
+
+      productGridEl.innerHTML = filtered.map((item) => {
+        const f = FLAVORS[item.flavorId];
+        const meta = FORMAT_META[item.format];
+        const selectedOptId = cardSelection[item.skuId];
+        const selectedOpt = meta.options.find((o) => o.id === selectedOptId) || meta.options[0];
 
         return `
-          <article data-product-card="${key}" class="glass-card rounded-3xl p-5 flex flex-col justify-between gap-5 transition-all duration-300 hover:-translate-y-1">
+          <article class="glass-card rounded-3xl p-5 flex flex-col justify-between gap-5 transition-all duration-300 hover:-translate-y-1">
             <div class="space-y-4">
-              <div class="relative rounded-2xl p-4 overflow-hidden cursor-pointer group" data-preview-flavor="${key}" style="background: linear-gradient(145deg, ${f.theme.labelBg1}, ${f.theme.labelBg2}88); border: 1px solid rgba(255,255,255,0.08);">
+              <div class="relative rounded-2xl p-4 overflow-hidden cursor-pointer group" data-preview-sku="${item.skuId}" style="background: linear-gradient(145deg, ${f.theme.labelBg1}, ${f.theme.labelBg2}75); border: 1px solid rgba(255,255,255,0.08);">
                 <div class="flex items-center justify-between">
-                  <span class="font-mono text-[10px] uppercase tracking-widest text-white/80">${f.code}</span>
-                  <span class="font-mono text-[10px] uppercase tracking-widest px-2 py-0.5 rounded-full bg-black/40 text-white">${f.calories} CAL</span>
+                  <span class="font-mono text-[10px] uppercase tracking-widest text-amber-200">${meta.shortTitle}</span>
+                  <span class="font-mono text-[10px] uppercase tracking-widest px-2 py-0.5 rounded-full bg-black/45 text-white">${f.calories} CAL</span>
                 </div>
 
-                <div class="my-5 flex items-center justify-center">
-                  <div class="relative w-12 h-24 rounded-t-xl rounded-b-2xl shadow-lg transition-transform duration-300 group-hover:scale-105" style="background: linear-gradient(180deg, ${f.theme.accent} 0%, ${f.theme.accent2} 100%); box-shadow: 0 12px 30px rgba(${f.theme.accentRgb}, 0.4);">
-                    <div class="absolute -top-2.5 left-1/2 -translate-x-1/2 w-5 h-3 rounded-t-sm bg-zinc-200"></div>
-                    <div class="absolute inset-x-1 top-6 bottom-5 rounded bg-black/75 flex items-center justify-center">
-                      <span class="font-display font-extrabold text-[9px] tracking-widest text-white -rotate-90 whitespace-nowrap">JOOZ</span>
-                    </div>
-                  </div>
+                <div class="my-5 flex items-center justify-center h-24">
+                  ${renderVesselGraphic(item.format, f)}
                 </div>
 
                 <div class="flex items-center justify-between text-[11px] font-mono text-white/75">
@@ -2062,17 +2196,17 @@
               </div>
 
               <div class="space-y-1.5">
-                <span class="font-mono text-[10px] uppercase tracking-widest text-zinc-500">Pack Size</span>
+                <span class="font-mono text-[10px] uppercase tracking-widest text-zinc-500">Select Size</span>
                 <div class="grid grid-cols-3 gap-1.5">
-                  ${PACK_SIZES.map((p) => {
-                    const active = p.id === selectedPackId;
+                  ${meta.options.map((o) => {
+                    const active = o.id === selectedOptId;
                     return `
-                      <button type="button" data-select-pack="${key}:${p.id}" class="rounded-xl py-2 px-1.5 text-[11px] font-mono font-bold transition-all border ${
+                      <button type="button" data-select-opt="${item.skuId}|${o.id}" class="rounded-xl py-2 px-1 text-[11px] font-mono font-bold transition-all border ${
                         active
                           ? 'bg-white text-black border-white'
                           : 'bg-white/[0.04] text-zinc-300 border-white/10 hover:bg-white/10'
                       }">
-                        ${p.label}
+                        ${o.label}
                       </button>`;
                   }).join('')}
                 </div>
@@ -2081,10 +2215,10 @@
 
             <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-3">
               <div>
-                <span class="block font-mono text-[10px] text-zinc-500 uppercase">${selectedPack.fullLabel}</span>
-                <span class="font-mono font-bold text-lg text-white">$${selectedPack.price.toFixed(2)}</span>
+                <span class="block font-mono text-[10px] text-zinc-500 uppercase">${selectedOpt.fullLabel}</span>
+                <span class="font-mono font-bold text-lg text-white">$${selectedOpt.price.toFixed(2)}</span>
               </div>
-              <button type="button" data-quick-add="${key}" class="rounded-full px-4 py-2.5 text-xs font-mono font-bold uppercase tracking-wider text-black transition-all active:scale-95 hover:brightness-110" style="background-color: ${f.theme.accent};">
+              <button type="button" data-quick-add="${item.skuId}" class="rounded-full px-4 py-2.5 text-xs font-mono font-bold uppercase tracking-wider text-black transition-all active:scale-95 hover:brightness-110" style="background-color: ${f.theme.accent};">
                 Add +
               </button>
             </div>
@@ -2092,38 +2226,48 @@
       }).join('');
     }
 
-    productGridEl.addEventListener('click', (e) => {
-      const packBtn = e.target.closest('[data-select-pack]');
-      if (packBtn) {
-        const [fKey, pId] = packBtn.dataset.selectPack.split(':');
-        cardPackSelection[fKey] = pId;
+    document.querySelectorAll('.cat-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        activeCategory = tab.dataset.cat;
+        document.querySelectorAll('.cat-tab').forEach((t) => t.classList.toggle('active', t === tab));
         renderProductGrid();
-        setFlavor(fKey);
+        if (activeCategory !== 'all') setFormat(activeCategory);
+      });
+    });
+
+    productGridEl.addEventListener('click', (e) => {
+      const optBtn = e.target.closest('[data-select-opt]');
+      if (optBtn) {
+        const [skuId, optId] = optBtn.dataset.selectOpt.split('|');
+        cardSelection[skuId] = optId;
+        renderProductGrid();
+        const [fmt, flv] = skuId.split(':');
+        setFormat(fmt);
+        setFlavor(flv);
         return;
       }
 
-      const previewBtn = e.target.closest('[data-preview-flavor]');
+      const previewBtn = e.target.closest('[data-preview-sku]');
       if (previewBtn) {
-        setFlavor(previewBtn.dataset.previewFlavor);
-        showToast(`3D Bottle switched to ${FLAVORS[previewBtn.dataset.previewFlavor].name}`);
+        const [fmt, flv] = previewBtn.dataset.previewSku.split(':');
+        setFormat(fmt);
+        setFlavor(flv);
+        showToast(`3D Preview: ${FLAVORS[flv].name} (${FORMAT_META[fmt].shortTitle})`);
         return;
       }
 
       const addBtn = e.target.closest('[data-quick-add]');
       if (addBtn) {
-        const fKey = addBtn.dataset.quickAdd;
-        const pId = cardPackSelection[fKey];
-        addToCart(fKey, pId);
+        const skuId = addBtn.dataset.quickAdd;
+        addToCart(skuId, cardSelection[skuId]);
         const orig = addBtn.textContent;
         addBtn.textContent = 'Added ✓';
-        setTimeout(() => {
-          addBtn.textContent = orig;
-        }, 900);
+        setTimeout(() => { addBtn.textContent = orig; }, 900);
       }
     });
 
     // =========================================================
-    // 6. SHOPPING CART DRAWER & DEMO CHECKOUT FLOW
+    // 7. SHOPPING CART DRAWER & DEMO CHECKOUT FLOW
     // =========================================================
     const cartWrapper = document.getElementById('cart-wrapper');
     const cartItemsContainer = document.getElementById('cart-items-container');
@@ -2137,14 +2281,13 @@
     const shippingPctEl = document.getElementById('shipping-pct');
     const shippingBarEl = document.getElementById('shipping-bar');
 
-    const FREE_SHIPPING_THRESHOLD = 35;
+    const FREE_SHIPPING_THRESHOLD = 45;
     const STANDARD_SHIPPING = 5.99;
 
     function openCart() {
       cartWrapper.classList.remove('drawer-closed');
       cartWrapper.setAttribute('aria-hidden', 'false');
     }
-
     function closeCart() {
       cartWrapper.classList.add('drawer-closed');
       cartWrapper.setAttribute('aria-hidden', 'true');
@@ -2154,22 +2297,23 @@
     document.getElementById('close-cart-btn').addEventListener('click', closeCart);
     document.getElementById('cart-backdrop').addEventListener('click', closeCart);
 
-    function addToCart(flavorId, packId) {
-      const itemKey = `${flavorId}:${packId}`;
-      const existing = cart.find((i) => i.key === itemKey);
+    function addToCart(skuId, optionId) {
+      const [format, flavorId] = skuId.split(':');
+      const key = `${skuId}|${optionId}`;
+      const existing = cart.find((i) => i.key === key);
       if (existing) existing.qty += 1;
-      else cart.push({ key: itemKey, flavorId, packId, qty: 1 });
+      else cart.push({ key, format, flavorId, optionId, qty: 1 });
       renderCart();
 
       cartCountBadge.classList.add('scale-125');
       setTimeout(() => cartCountBadge.classList.remove('scale-125'), 200);
 
-      const pack = PACK_SIZES.find((p) => p.id === packId);
-      showToast(`Added ${FLAVORS[flavorId].name} (${pack.label}) to bag`);
+      const opt = FORMAT_META[format].options.find((o) => o.id === optionId);
+      showToast(`Added ${FLAVORS[flavorId].name} — ${opt.fullLabel}`);
     }
 
-    function updateCartQty(itemKey, delta) {
-      const idx = cart.findIndex((i) => i.key === itemKey);
+    function updateCartQty(key, delta) {
+      const idx = cart.findIndex((i) => i.key === key);
       if (idx === -1) return;
       cart[idx].qty += delta;
       if (cart[idx].qty <= 0) cart.splice(idx, 1);
@@ -2178,8 +2322,8 @@
 
     function getCartTotals() {
       const subtotal = cart.reduce((sum, item) => {
-        const pack = PACK_SIZES.find((p) => p.id === item.packId);
-        return sum + pack.price * item.qty;
+        const opt = FORMAT_META[item.format].options.find((o) => o.id === item.optionId);
+        return sum + opt.price * item.qty;
       }, 0);
       const shipping = subtotal === 0 ? 0 : subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : STANDARD_SHIPPING;
       const total = subtotal + shipping;
@@ -2216,7 +2360,7 @@
               </svg>
             </div>
             <p class="text-sm text-zinc-400">Your bag is empty.</p>
-            <button id="empty-shop-btn" type="button" class="text-xs font-mono uppercase tracking-wider underline text-white">Explore Flavors</button>
+            <button id="empty-shop-btn" type="button" class="text-xs font-mono uppercase tracking-wider underline text-white">Explore Cans &amp; Powders</button>
           </div>`;
         const emptyBtn = document.getElementById('empty-shop-btn');
         if (emptyBtn) {
@@ -2228,30 +2372,28 @@
         return;
       }
 
-      cartItemsContainer.innerHTML = cart
-        .map((item) => {
-          const f = FLAVORS[item.flavorId];
-          const p = PACK_SIZES.find((pk) => pk.id === item.packId);
-          return `
-            <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-3.5 flex items-center gap-3.5">
-              <div class="w-11 h-14 rounded-xl shrink-0 flex items-center justify-center" style="background: linear-gradient(145deg, ${f.theme.accent}, ${f.theme.accent2});">
-                <span class="font-display font-extrabold text-[9px] text-black -rotate-90">JOOZ</span>
-              </div>
-              <div class="flex-1 min-w-0">
-                <h4 class="font-display font-bold text-sm text-white truncate">${f.name}</h4>
-                <p class="font-mono text-[11px] text-zinc-400">${p.fullLabel}</p>
-                <div class="mt-2 flex items-center justify-between">
-                  <div class="inline-flex items-center rounded-full bg-black/50 border border-white/10">
-                    <button type="button" data-cart-dec="${item.key}" class="w-7 h-7 text-xs font-mono text-zinc-300 hover:text-white" aria-label="Decrease quantity">−</button>
-                    <span class="px-2 text-xs font-mono font-bold text-white">${item.qty}</span>
-                    <button type="button" data-cart-inc="${item.key}" class="w-7 h-7 text-xs font-mono text-zinc-300 hover:text-white" aria-label="Increase quantity">+</button>
-                  </div>
-                  <span class="font-mono text-sm font-bold text-white">$${(p.price * item.qty).toFixed(2)}</span>
+      cartItemsContainer.innerHTML = cart.map((item) => {
+        const f = FLAVORS[item.flavorId];
+        const opt = FORMAT_META[item.format].options.find((o) => o.id === item.optionId);
+        return `
+          <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-3.5 flex items-center gap-3.5">
+            <div class="w-12 h-14 rounded-xl shrink-0 flex items-center justify-center p-1" style="background: linear-gradient(145deg, ${f.theme.labelBg1}, ${f.theme.accent}); border: 1px solid rgba(223,193,123,0.4);">
+              <img src="assets/joozi-logo.png" alt="JOOZI" class="w-9 object-contain" />
+            </div>
+            <div class="flex-1 min-w-0">
+              <h4 class="font-display font-bold text-sm text-white truncate">${f.name}</h4>
+              <p class="font-mono text-[11px] text-amber-200/80">${opt.fullLabel}</p>
+              <div class="mt-2 flex items-center justify-between">
+                <div class="inline-flex items-center rounded-full bg-black/50 border border-white/10">
+                  <button type="button" data-cart-dec="${item.key}" class="w-7 h-7 text-xs font-mono text-zinc-300 hover:text-white" aria-label="Decrease quantity">−</button>
+                  <span class="px-2 text-xs font-mono font-bold text-white">${item.qty}</span>
+                  <button type="button" data-cart-inc="${item.key}" class="w-7 h-7 text-xs font-mono text-zinc-300 hover:text-white" aria-label="Increase quantity">+</button>
                 </div>
+                <span class="font-mono text-sm font-bold text-white">$${(opt.price * item.qty).toFixed(2)}</span>
               </div>
-            </div>`;
-        })
-        .join('');
+            </div>
+          </div>`;
+      }).join('');
     }
 
     cartItemsContainer.addEventListener('click', (e) => {
@@ -2261,7 +2403,6 @@
       if (inc) return updateCartQty(inc.dataset.cartInc, 1);
     });
 
-    // Checkout Modal
     const checkoutModal = document.getElementById('checkout-modal');
     const checkoutFormView = document.getElementById('checkout-form-view');
     const checkoutConfirmView = document.getElementById('checkout-confirm-view');
@@ -2270,37 +2411,30 @@
     function openCheckout() {
       const { total, count } = getCartTotals();
       if (count === 0) return;
-
       closeCart();
       checkoutFormView.classList.remove('hidden');
       checkoutConfirmView.classList.add('hidden');
 
       document.getElementById('checkout-item-count').textContent = `${count} ${count === 1 ? 'item' : 'items'}`;
       document.getElementById('checkout-total-display').textContent = `$${total.toFixed(2)}`;
-      document.getElementById('checkout-summary-items').innerHTML = cart
-        .map((item) => {
-          const f = FLAVORS[item.flavorId];
-          const p = PACK_SIZES.find((pk) => pk.id === item.packId);
-          return `
-            <div class="flex items-center justify-between text-xs text-zinc-300">
-              <span>${item.qty}× ${f.name} (${p.label})</span>
-              <span class="font-mono">$${(p.price * item.qty).toFixed(2)}</span>
-            </div>`;
-        })
-        .join('');
+      document.getElementById('checkout-summary-items').innerHTML = cart.map((item) => {
+        const f = FLAVORS[item.flavorId];
+        const opt = FORMAT_META[item.format].options.find((o) => o.id === item.optionId);
+        return `
+          <div class="flex items-center justify-between text-xs text-zinc-300">
+            <span>${item.qty}× ${f.name} — ${opt.fullLabel}</span>
+            <span class="font-mono">$${(opt.price * item.qty).toFixed(2)}</span>
+          </div>`;
+      }).join('');
 
       checkoutModal.classList.remove('modal-closed');
     }
 
-    function closeCheckout() {
-      checkoutModal.classList.add('modal-closed');
-    }
+    function closeCheckout() { checkoutModal.classList.add('modal-closed'); }
 
     proceedCheckoutBtn.addEventListener('click', openCheckout);
     document.getElementById('close-checkout-btn').addEventListener('click', closeCheckout);
-    checkoutModal.addEventListener('click', (e) => {
-      if (e.target === checkoutModal) closeCheckout();
-    });
+    checkoutModal.addEventListener('click', (e) => { if (e.target === checkoutModal) closeCheckout(); });
 
     checkoutForm.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -2311,17 +2445,14 @@
       setTimeout(() => {
         const { total } = getCartTotals();
         const orderNum = `#JZ-${Math.floor(1000 + Math.random() * 9000)}`;
-        const recipient = document.getElementById('ship-name').value.trim() || 'JOOZ VIP';
-
+        const recipient = document.getElementById('ship-name').value.trim() || 'JOOZI VIP';
         document.getElementById('confirm-order-number').textContent = orderNum;
         document.getElementById('confirm-recipient').textContent = recipient;
         document.getElementById('confirm-total').textContent = `$${total.toFixed(2)}`;
-
         checkoutFormView.classList.add('hidden');
         checkoutConfirmView.classList.remove('hidden');
         placeBtn.textContent = 'Place Order';
         placeBtn.disabled = false;
-
         launchConfetti();
       }, 650);
     });
@@ -2334,7 +2465,7 @@
     });
 
     // =========================================================
-    // 7. CONFETTI, TOAST & SCROLL REVEAL
+    // 8. CONFETTI, TOAST & REVEAL
     // =========================================================
     let toastTimer = null;
     function showToast(msg) {
@@ -2342,9 +2473,7 @@
       document.getElementById('toast-text').textContent = msg;
       toast.classList.remove('opacity-0', 'translate-y-4');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add('opacity-0', 'translate-y-4');
-      }, 2400);
+      toastTimer = setTimeout(() => toast.classList.add('opacity-0', 'translate-y-4'), 2400);
     }
 
     function launchConfetti() {
@@ -2353,8 +2482,7 @@
       const ctx = canvas.getContext('2d');
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
-
-      const palette = ['#FF7A00', '#FFC400', '#8B5CF6', '#38BDF8', '#A3E635', '#F43F5E', '#FFFFFF'];
+      const palette = ['#DFC17B', '#FF7A00', '#FFC400', '#8B5CF6', '#A3E635', '#F43F5E', '#FFFFFF'];
       const pieces = Array.from({ length: 110 }, () => ({
         x: canvas.width / 2 + (Math.random() - 0.5) * 180,
         y: canvas.height * 0.45,
@@ -2366,18 +2494,13 @@
         vrot: (Math.random() - 0.5) * 0.28,
         alpha: 1,
       }));
-
       let frames = 0;
       function tick() {
         frames++;
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         let alive = false;
         for (const p of pieces) {
-          p.x += p.vx;
-          p.y += p.vy;
-          p.vy += 0.34;
-          p.vx *= 0.99;
-          p.rot += p.vrot;
+          p.x += p.vx; p.y += p.vy; p.vy += 0.34; p.vx *= 0.99; p.rot += p.vrot;
           if (frames > 75) p.alpha -= 0.02;
           if (p.alpha > 0 && p.y < canvas.height + 20) {
             alive = true;
@@ -2390,27 +2513,20 @@
             ctx.restore();
           }
         }
-        if (alive && frames < 150) {
-          requestAnimationFrame(tick);
-        } else {
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-          canvas.classList.add('hidden');
-        }
+        if (alive && frames < 150) requestAnimationFrame(tick);
+        else { ctx.clearRect(0, 0, canvas.width, canvas.height); canvas.classList.add('hidden'); }
       }
       tick();
     }
 
     const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) entry.target.classList.add('is-visible');
-        });
-      },
+      (entries) => entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add('is-visible'); }),
       { threshold: 0.14 }
     );
     document.querySelectorAll('.reveal-card').forEach((el) => observer.observe(el));
 
     renderProductGrid();
+    setFormat('can');
     setFlavor('mango');
     renderCart();
   </script>
