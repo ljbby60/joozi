@@ -1539,14 +1539,15 @@
     bottleSpinGroup.add(new THREE.Mesh(new THREE.LatheGeometry(liquidPoints, 72), liquidMat));
 
     const meniscusMesh = new THREE.Mesh(
-      new THREE.TorusGeometry(0.45, 0.015, 14, 64),
+      new THREE.TorusGeometry(0.45, 0.015, 12, 56),
       new THREE.MeshPhysicalMaterial({
         color: 0xffffff,
-        transmission: 0.9,
+        transparent: true,
+        opacity: 0.55,
         roughness: 0.03,
-        ior: 1.333,
+        metalness: 0.1,
         clearcoat: 1.0,
-        envMapIntensity: 2.2,
+        envMapIntensity: 2.6,
       })
     );
     meniscusMesh.rotation.x = Math.PI / 2;
@@ -1600,19 +1601,17 @@
     bottleSpinGroup.add(collarMesh);
 
     // --- HYPER-REALISTIC SCULPTED 3D TEARDROP CONDENSATION DROPLETS ---
-    // Create a custom gravity-sagged teardrop geometry so water droplets look genuinely wet & organic!
     function createTeardropGeometry() {
-      const g = new THREE.SphereGeometry(1, 14, 14);
+      const g = new THREE.SphereGeometry(1, 10, 10);
       const pos = g.attributes.position;
       for (let i = 0; i < pos.count; i++) {
         let x = pos.getX(i);
         let y = pos.getY(i);
         let z = pos.getZ(i);
-        // Taper top slightly, swell bottom slightly with gravity, flatten back side against glass
-        const t = (y + 1) * 0.5; // 0 at bottom, 1 at top
+        const t = (y + 1) * 0.5;
         const widthMod = 1.12 - t * 0.36;
         x *= widthMod;
-        z *= widthMod * (z < 0 ? 0.35 : 0.72); // hugs glass tightly while bulging outward
+        z *= widthMod * (z < 0 ? 0.35 : 0.72);
         y *= 1.25;
         pos.setXYZ(i, x, y, z);
       }
@@ -1622,32 +1621,32 @@
 
     const teardropGeo = createTeardropGeometry();
     const realisticDropMat = new THREE.MeshPhysicalMaterial({
-      color: 0xffffff,
-      transmission: 0.88,
-      opacity: 1,
+      color: 0xeef8ff,
       transparent: true,
-      roughness: 0.01,
-      metalness: 0.05,
+      opacity: 0.62,
+      roughness: 0.02,
+      metalness: 0.14,
       ior: 1.333,
-      thickness: 0.32,
+      reflectivity: 1.0,
       clearcoat: 1.0,
       clearcoatRoughness: 0.0,
       specularIntensity: 1.0,
       specularColor: new THREE.Color(0xffffff),
-      envMapIntensity: 2.8,
+      envMapIntensity: 3.2,
+      depthWrite: false,
     });
 
-    // 450 Static Sculpted 3D Water Beads across shoulder, neck, base, and label
-    const DROP_COUNT = 450;
+    // 360 Static Sculpted 3D Water Beads across shoulder, neck, base, and label
+    const DROP_COUNT = 360;
     const dropletsMesh = new THREE.InstancedMesh(teardropGeo, realisticDropMat, DROP_COUNT);
     const dropDummy = new THREE.Object3D();
 
     for (let i = 0; i < DROP_COUNT; i++) {
       const band = Math.random();
       let y;
-      if (band < 0.46) y = 0.62 + Math.random() * 1.15;       // Upper shoulder & neck
-      else if (band < 0.68) y = -1.92 + Math.random() * 0.30; // Lower glass base
-      else y = -1.56 + Math.random() * 2.15;                  // Across label surface
+      if (band < 0.46) y = 0.62 + Math.random() * 1.15;
+      else if (band < 0.68) y = -1.92 + Math.random() * 0.30;
+      else y = -1.56 + Math.random() * 2.15;
 
       const angle = Math.random() * Math.PI * 2;
       const r = getBottleRadiusAtY(y) + (y > -1.62 && y < 0.62 ? 0.008 : 0.002);
@@ -1678,7 +1677,7 @@
     const INT_BUBBLE_COUNT = 80;
     const intBubblesMesh = new THREE.InstancedMesh(
       new THREE.SphereGeometry(1, 8, 8),
-      new THREE.MeshPhysicalMaterial({ color: 0xffffff, transmission: 0.9, roughness: 0.04, ior: 1.05, envMapIntensity: 2.0 }),
+      new THREE.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: 0.55, roughness: 0.04, clearcoat: 1.0, envMapIntensity: 2.4, depthWrite: false }),
       INT_BUBBLE_COUNT
     );
     const intBubbleData = Array.from({ length: INT_BUBBLE_COUNT }, () => ({

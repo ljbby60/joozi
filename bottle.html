@@ -678,7 +678,7 @@
 
     // 4e. 280 Real 3D Instanced Condensation Droplets hugging the glass surface!
     function createTeardropGeometry() {
-      const g = new THREE.SphereGeometry(1, 14, 14);
+      const g = new THREE.SphereGeometry(1, 10, 10);
       const pos = g.attributes.position;
       for (let i = 0; i < pos.count; i++) {
         let x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
@@ -693,22 +693,22 @@
       return g;
     }
 
-    const DROP_COUNT = 450;
+    const DROP_COUNT = 360;
     const dropGeo = createTeardropGeometry();
     const dropMat = new THREE.MeshPhysicalMaterial({
-      color: 0xffffff,
-      transmission: 0.88,
-      opacity: 1,
+      color: 0xeef8ff,
       transparent: true,
-      roughness: 0.01,
-      metalness: 0.05,
+      opacity: 0.62,
+      roughness: 0.02,
+      metalness: 0.14,
       ior: 1.333,
-      thickness: 0.32,
+      reflectivity: 1.0,
       clearcoat: 1.0,
       clearcoatRoughness: 0.0,
       specularIntensity: 1.0,
       specularColor: new THREE.Color(0xffffff),
-      envMapIntensity: 2.8,
+      envMapIntensity: 3.2,
+      depthWrite: false,
     });
     const dropletsMesh = new THREE.InstancedMesh(dropGeo, dropMat, DROP_COUNT);
     const dummy = new THREE.Object3D();
